@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1fs7krskdxud"
+uid="uid://rnslbw2h7on2"
 path.s3tc="res://.godot/imported/cinnabar_MI_Cliff_01_Occlusion-MI_Cliff_01_MetallicRoughness-Ucupaint MI_Cliff_01 Roughness-Ucupaint MI_Cliff_01 Metallic.webp-49919973260a9af6d02ab84906265602.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "76d1c49347f03e1a98c58812ead8f378"
 }
 
 [deps]

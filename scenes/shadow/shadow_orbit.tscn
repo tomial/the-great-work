@@ -1,13 +1,13 @@
 [gd_scene load_steps=15 format=3 uid="uid://blypovljjijbx"]
 
-[ext_resource type="Script" path="res://scenes/shadow/shadow_orbit.gd" id="1_po2my"]
+[ext_resource type="Script" uid="uid://dbxr7a51g6kgo" path="res://scenes/shadow/shadow_orbit.gd" id="1_po2my"]
 [ext_resource type="PackedScene" uid="uid://dihnshs372h54" path="res://scenes/shadow/skull.tscn" id="2_wwebs"]
 [ext_resource type="AudioStream" uid="uid://b8j8jeaemjef8" path="res://assets/sounds/sfx/skull/Warped Whoosh 002.ogg" id="3_jq05p"]
 [ext_resource type="AudioStream" uid="uid://d1br8vk5hf2v7" path="res://assets/sounds/sfx/skull/Warped Whoosh 001.ogg" id="4_b8sky"]
-[ext_resource type="Script" path="res://addons/shaker/src/Vector3/shaker_component3D.gd" id="5_gtmju"]
-[ext_resource type="Script" path="res://addons/shaker/data/Vector3/BaseShakerType3D.gd" id="6_jceb5"]
-[ext_resource type="Script" path="res://addons/shaker/data/Vector3/ShakerTypeSineWave3D.gd" id="7_n5cb7"]
-[ext_resource type="Script" path="res://addons/shaker/data/Vector3/ShakerPreset3D.gd" id="8_55ey7"]
+[ext_resource type="Script" uid="uid://d245t6u5qo2ny" path="res://addons/shaker/src/Vector3/shaker_component3D.gd" id="5_gtmju"]
+[ext_resource type="Script" uid="uid://dutix4sd8ox7c" path="res://addons/shaker/data/Vector3/BaseShakerType3D.gd" id="6_jceb5"]
+[ext_resource type="Script" uid="uid://2lygyfwdnsf6" path="res://addons/shaker/data/Vector3/ShakerTypeSineWave3D.gd" id="7_n5cb7"]
+[ext_resource type="Script" uid="uid://cw14q80rl5663" path="res://addons/shaker/data/Vector3/ShakerPreset3D.gd" id="8_55ey7"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3adb8"]
 radius = 0.335
@@ -57,7 +57,7 @@ albedo_color = Color(1, 1, 1, 0.337255)
 radius = 6.0
 
 [node name="ShadowOrbit" type="Marker3D"]
-transform = Transform3D(0.616268, 0, 0.793376, 0, 1.00036, 0, -0.793541, 0, 0.616157, -5.24521e-06, 1.65399, -6.85453e-06)
+transform = Transform3D(-0.701927, 0, 0.71876, 0, 1.00036, 0, -0.718891, 0, -0.701779, -5.24521e-06, 1.65399, -6.85453e-06)
 script = ExtResource("1_po2my")
 active = true
 distance = 5.0

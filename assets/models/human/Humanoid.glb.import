@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dv8k1cayah456"
+uid="uid://be5jg05fc4kbg"
 path="res://.godot/imported/Humanoid.glb-08c4ada6f4f252f1b1a4c27477de9f11.scn"
 
 [deps]
@@ -37,19 +37,6 @@ import_script/path="res://addons/blender_godot_pipeline/GLTFImporter.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"meshes": {
-"Humanoid_HumanoidBase_NotOverlapping": {
-"generate/lightmap_uv": 0,
-"generate/lods": 0,
-"generate/shadow_meshes": 0,
-"lods/normal_merge_angle": 60.0,
-"lods/normal_split_angle": 25.0,
-"save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/models/human/human_mesh.res",
-"save_to_file/path": "uid://cfti6ghu2qoq4"
-}
-}
-}
-gltf/naming_version=1
+_subresources={}
+gltf/naming_version=0
 gltf/embedded_image_handling=1

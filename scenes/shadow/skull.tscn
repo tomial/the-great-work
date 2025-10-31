@@ -5,13 +5,14 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yao4s"]
 render_priority = 127
+transparency = 1
 blend_mode = 1
 cull_mode = 2
-depth_draw_mode = 1
 shading_mode = 0
+disable_ambient_light = true
 disable_fog = true
+disable_specular_occlusion = true
 albedo_texture = ExtResource("1_7s1tf")
-shadow_to_opacity = true
 billboard_mode = 1
 distance_fade_mode = 1
 distance_fade_min_distance = 5.0
@@ -43,7 +44,7 @@ subdivide_width = 3
 subdivide_depth = 3
 
 [node name="Skull" type="MeshInstance3D"]
-sorting_offset = 1e+07
+sorting_offset = 10000000.0
 mesh = SubResource("QuadMesh_xauyy")
 
 [node name="DarkFX" type="GPUParticles3D" parent="."]

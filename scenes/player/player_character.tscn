@@ -1,14 +1,14 @@
 [gd_scene load_steps=41 format=4 uid="uid://t4pgsmw2tox1"]
 
-[ext_resource type="Script" path="res://scenes/player/player_character.gd" id="1_rwwvt"]
+[ext_resource type="Script" uid="uid://dxet7s58bu5w2" path="res://scenes/player/player_character.gd" id="1_rwwvt"]
 [ext_resource type="Texture2D" uid="uid://yf7sxjx4icm7" path="res://assets/models/props/eye/eye_Ucupaint Sclera Color.webp" id="2_ggor8"]
 [ext_resource type="PackedScene" uid="uid://ulupq25c7dy3" path="res://scenes/gas_lamp.tscn" id="2_it7tx"]
-[ext_resource type="Script" path="res://addons/AutoFootStepsPlugin/AutoFootSteps.gd" id="2_wncd0"]
+[ext_resource type="Script" uid="uid://dd1dtcibwnud7" path="res://addons/AutoFootStepsPlugin/AutoFootSteps.gd" id="2_wncd0"]
 [ext_resource type="AudioStream" uid="uid://bmh608gv42nxr" path="res://assets/sounds/sfx/eating_stone.mp3" id="2_y7hev"]
 [ext_resource type="Texture2D" uid="uid://dhudn7mnor31q" path="res://assets/models/props/eye/eye_Ucupaint Pupil Color.webp" id="3_hm3ee"]
 [ext_resource type="Resource" uid="uid://badwdqtfuxraf" path="res://addons/AutoFootStepsPlugin/DefaultSounds/ShoeFootProfile.tres" id="3_yrwvo"]
 [ext_resource type="Texture2D" uid="uid://cnnoi7xdjjuul" path="res://assets/models/props/eye/eye_Ucupaint Pupil Roughness.webp" id="4_rijib"]
-[ext_resource type="Script" path="res://scenes/player/hud_layer.gd" id="5_16wbu"]
+[ext_resource type="Script" uid="uid://cosusrf0u04kx" path="res://scenes/player/hud_layer.gd" id="5_16wbu"]
 [ext_resource type="Animation" uid="uid://cn670i1la6rha" path="res://assets/animations/custom/pull eye.res" id="5_hmti8"]
 [ext_resource type="Texture2D" uid="uid://b247c8mp3nto1" path="res://assets/ui/crosshairs/dot_small.png" id="7_abokg"]
 [ext_resource type="ArrayMesh" uid="uid://qqggsqaxpftg" path="res://assets/models/old_west/meshes/old west 1_webp_SM_Toolbox_01p.res" id="7_wu06n"]
@@ -344,11 +344,11 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qaw5b"]
 _data = {
-"RESET": SubResource("Animation_1635k"),
-"attack": SubResource("Animation_gleqa"),
-"crouch": SubResource("Animation_4o75j"),
-"pull eye": ExtResource("5_hmti8"),
-"swallow": SubResource("Animation_qv0sh")
+&"RESET": SubResource("Animation_1635k"),
+&"attack": SubResource("Animation_gleqa"),
+&"crouch": SubResource("Animation_4o75j"),
+&"pull eye": ExtResource("5_hmti8"),
+&"swallow": SubResource("Animation_qv0sh")
 }
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ekw6g"]
@@ -459,7 +459,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_mnosr")
 unique_name_in_owner = true
 root_node = NodePath("../..")
 libraries = {
-"": SubResource("AnimationLibrary_qaw5b")
+&"": SubResource("AnimationLibrary_qaw5b")
 }
 speed_scale = 0.265
 

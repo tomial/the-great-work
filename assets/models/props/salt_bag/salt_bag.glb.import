@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4a103w6iakf2"
+uid="uid://dm8bw5julebhr"
 path="res://.godot/imported/salt_bag.glb-6ab5721fbe0e89c8a254a20010fe4d4d.scn"
 
 [deps]
@@ -38,5 +38,5 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=1
+gltf/naming_version=0
 gltf/embedded_image_handling=1
