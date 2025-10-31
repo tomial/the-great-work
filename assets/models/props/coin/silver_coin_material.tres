@@ -4,7 +4,8 @@
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xl6as"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_thqrh"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jxl8d"]
+load_path = "res://.godot/imported/gold_coin_MI_AncientCoin_A_SM_AncientCoin_01_Normal.webp-aa53cccc164af56a74312361927e4c26.s3tc.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fdu4q"]
 
@@ -17,7 +18,7 @@ metallic_texture_channel = 2
 roughness_texture = SubResource("CompressedTexture2D_fdu4q")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = SubResource("CompressedTexture2D_thqrh")
+normal_texture = SubResource("CompressedTexture2D_jxl8d")
 ao_enabled = true
 ao_texture = SubResource("CompressedTexture2D_k8n65")
 uv1_scale = Vector3(1.01891, 1.03122, 1)
