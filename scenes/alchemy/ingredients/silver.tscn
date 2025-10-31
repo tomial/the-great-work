@@ -1,9 +1,32 @@
-[gd_scene load_steps=8 format=4 uid="uid://fk6dcg01x2oq"]
+[gd_scene load_steps=12 format=4 uid="uid://fk6dcg01x2oq"]
 
-[ext_resource type="Script" path="res://scripts/classes/ingredient.gd" id="1_6jmri"]
-[ext_resource type="Script" path="res://scripts/classes/interaction_component.gd" id="3_2mlpo"]
-[ext_resource type="Material" uid="uid://466xnq1gttce" path="res://assets/models/props/coin/silver_coin_material.tres" id="4_1s052"]
-[ext_resource type="Script" path="res://scripts/classes/ingredient_component.gd" id="4_am87m"]
+[ext_resource type="Script" uid="uid://dkpcfsxnahuf5" path="res://scripts/classes/ingredient.gd" id="1_6jmri"]
+[ext_resource type="Script" uid="uid://bltlqwsfqgajc" path="res://scripts/classes/interaction_component.gd" id="3_2mlpo"]
+[ext_resource type="Script" uid="uid://colifyc82lblb" path="res://scripts/classes/ingredient_component.gd" id="4_am87m"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1usor"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ibt6q"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jxl8d"]
+load_path = "res://.godot/imported/gold_coin_MI_AncientCoin_A_SM_AncientCoin_01_Normal.webp-aa53cccc164af56a74312361927e4c26.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_72igq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g64bf"]
+resource_name = "MI_AncientCoin_A_SM_AncientCoin_01"
+albedo_color = Color(0.78775924, 0.78775924, 0.78775924, 1)
+metallic = 0.5
+metallic_texture = SubResource("CompressedTexture2D_ibt6q")
+metallic_texture_channel = 2
+roughness_texture = SubResource("CompressedTexture2D_72igq")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_jxl8d")
+ao_enabled = true
+ao_texture = SubResource("CompressedTexture2D_1usor")
+uv1_scale = Vector3(1.01891, 1.03122, 1)
+uv1_offset = Vector3(-0.0079602, -0.00805639, 0)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_fch5o"]
 _surfaces = [{
@@ -29,7 +52,7 @@ _surfaces = [{
 "index_count": 372,
 "index_data": PackedByteArray("AAACAAEAAgAAAAMABAADAAAAAwAEAAUABgAFAAQABQAGAAcACAAHAAYABwAIAAkACgAJAAgACQAKAAsADAALAAoACwAMAA0ADgANAAwADQAOAA8AEAAPAA4ADwAQABEAEgARABAAEQASABMAFAATABIAEwAUABUAFgAVABQAFQAWABcAGAAXABYAFwAYABkAGgAZABgAGQAaABsAHAAbABoAGwAcAB0AHgAdABwAHQAeAB8AIAAfAB4AHwAgACEAIgAkACMAJAAiACUAJgAlACIAJQAmACcAKAAnACYAJwAoACkAKgApACgAKQAqACsALAArACoAKwAsAC0ALgAtACwALQAuAC8AMAAvAC4ALwAwADEAMgAxADAAMQAyADMANAAzADIAMwA0ADUANgA1ADQANQA2ADcAOAA3ADYANwA4ADkAOgA5ADgAOQA6ADsAPAA7ADoAOwA8AD0APgA9ADwAPQA+AD8AQAA/AD4APwBAAEEAQgBBAEAAQQBCAEMARABGAEUARABHAEYARwBEAEgASABJAEcASQBIAEoASgBLAEkASwBKAEwATABNAEsATQBMAE4ATgBPAE0ATwBOAFAAUQBPAFAATwBRAFIAUQBTAFIAUwBRAFQAVABVAFMAVQBUAFYAVgBXAFUAVwBWAFgAWABZAFcAWQBYAFoAWgBbAFkAWwBaAFwAXABdAFsAXQBcAF4AXgBfAF0AXwBeAGAAYABhAF8AYQBgAGIAYQBiAGMAZABmAGUAZABnAGYAZwBkAGgAaABpAGcAaQBoAGoAagBrAGkAawBqAGwAbABtAGsAbQBsAG4AbgBvAG0AbwBuAHAAcABxAG8AcQBwAHIAcwBxAHIAcQBzAHQAcwB1AHQAdQBzAHYAdgB3AHUAdwB2AHgAeAB5AHcAeQB4AHoAegB7AHkAewB6AHwAfAB9AHsAfQB8AH4AfgB/AH0AfwB+AIAAgACBAH8AgQCAAIIAgQCCAIMA"),
 "lods": [0.00339718, PackedByteArray("AAACAAEAAgAAAAMAAwAAAAUABgAFAAAABQAGAAcACgAHAAYABwAKAAsAEAALAAoACwAQABUAFAAVABAAGAAVABQAFQAYABsAHAAbABgAGwAcAB0AHQAcAB8AIAAfABwAHwAgACEAJgAkACMAJAAmACUAJQAmACcAJwAmACkAKgApACYAKQAqAC0ALgAtACoAMgAtAC4ALQAyADcANgA3ADIAOgA3ADYANwA6ADsAOwA6AD0APgA9ADoAPQA+AD8AQgA/AD4APwBCAEMASABHAEUARwBIAEwATABLAEcASwBMAFAAUABPAEsAUABTAE8AUwBQAFQAVABVAFMAVQBUAFgAWABZAFUAWQBYAFwAXABdAFkAXQBcAGAAYABjAF0AaABtAGkAbQBoAGwAbQBsAG4AbgBvAG0AbwBuAHAAcABxAG8AcwBxAHAAcQBzAHQAcwB1AHQAdQBzAHYAdgB3AHUAdwB2AHgAeAB5AHcAeQB4AHoAegB/AHkAfwB6AH4A"), 0.00636504, PackedByteArray("BgACAAEAAgAGAAMAAwAGAAcAhwAHAAYABwAQABkAHAAZABAAGQAcAB0AIAAdABwAHQAgACEAiAAkACMAJAAuACUAJQAuACkANgApAC4AKQA2ADsAPgA7ADYAOwA+AD8AQgA/AD4APwBCAEMASABPAEcASABTAE8AUwBIAFQAVABZAFMAWQBUAFgAWQBYAGMAbQBsAHAAcABxAG0AcwBxAHAAcQBzAHQAcwB3AHQAdwBzAHYAdwB2AHoAegB7AHcA"), 0.0153056, PackedByteArray("hgCFAIQAAgAQAAMAAwAQAB0AIAAdABAAHQAgACEANgAkACMAJAA2ACUAJQA2AD8AQgA/ADYAPwBCAEMAUwBHAFQAVABjAFMAcwBxAHAAcQBzAHQAcwB3AHQAdwBzAHYA")],
-"material": ExtResource("4_1s052"),
+"material": SubResource("StandardMaterial3D_g64bf"),
 "name": "MI_AncientCoin_A_SM_AncientCoin_01",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
