@@ -88,7 +88,7 @@
 [ext_resource type="PackedScene" uid="uid://bym2gmi7y6o27" path="res://scenes/alchemy/flare.tscn" id="46_jqycg"]
 [ext_resource type="Script" uid="uid://byfmf2ivpqced" path="res://scenes/gas_lamp.gd" id="48_cjxys"]
 [ext_resource type="ArrayMesh" uid="uid://cuq3s6r2vjg73" path="res://assets/models/tools/spoon.res" id="49_l4tq0"]
-[ext_resource type="Script" uid="uid://defc1uwe55uum" path="res://scripts/classes/book_pages.gd" id="49_mnkdp"]
+[ext_resource type="Script" uid="uid://c2psjs62c6xv3" path="res://scripts/classes/book_pages.gd" id="49_mnkdp"]
 [ext_resource type="Resource" uid="uid://fx4yisfdtgde" path="res://assets/images/notes/ingredient_notes.tres" id="51_ci4g2"]
 [ext_resource type="Script" uid="uid://1mtf7x2ca6br" path="res://scenes/clock_bells.gd" id="51_lkl6g"]
 [ext_resource type="AudioStream" uid="uid://cu18yci7iurgf" path="res://assets/sounds/sfx/clock_bells.mp3" id="52_kknot"]
@@ -1622,6 +1622,8 @@ skeleton = NodePath("../..")
 
 [node name="table" parent="Level/House/Props2" instance=ExtResource("62_5q8vw")]
 transform = Transform3D(0.978097, 0.000741734, -0.20815, 1.90105e-10, 0.999994, 0.00356343, 0.208152, -0.00348538, 0.97809, 8.58117, 0.138675, -11.9988)
+visible = false
+metadata/run = false
 
 [node name="rack" parent="Level/House" instance=ExtResource("62_53sto")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 1.94702, 0.132737, -9.29996)
@@ -2221,7 +2223,7 @@ transform = Transform3D(0.999997, 0, -1.49012e-08, 0, 1, 0, 1.49012e-08, 0, 0.99
 shape = SubResource("BoxShape3D_41r3r")
 
 [node name="Camera3D" type="Camera3D" parent="Level/Shadows/StairsShadow"]
-transform = Transform3D(0.98555386, -0.030729005, 0.1665388, 9.313207e-09, 0.9833979, 0.18145229, -0.16935, -0.17883132, 0.96919394, 0.34189, 1.61031, 3.60757)
+transform = Transform3D(0.98555386, -0.030729005, 0.1665388, 9.313206e-09, 0.9833979, 0.18145229, -0.16934998, -0.17883132, 0.96919394, 0.34189, 1.61031, 3.60757)
 rotation_edit_mode = 1
 cull_mask = 1048573
 script = ExtResource("40_6ajq4")

@@ -1,18 +1,18 @@
-[gd_scene load_steps=18 format=3 uid="uid://2sji10d8blul"]
+[gd_scene load_steps=19 format=3 uid="uid://2sji10d8blul"]
 
-[ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_6645d"]
-[ext_resource type="VideoStream" path="res://assets/videos/main_menu_render.ogv" id="3_83lyj"]
+[ext_resource type="Script" uid="uid://pwermckuus53" path="res://scenes/ui/main_menu.gd" id="1_6645d"]
+[ext_resource type="VideoStream" uid="uid://e76cxrbf3ppq" path="res://assets/videos/main_menu_render.ogv" id="3_83lyj"]
 [ext_resource type="Texture2D" uid="uid://cy3ju05a0dcem" path="res://assets/images/render.png" id="3_eisaw"]
 [ext_resource type="FontFile" uid="uid://dvgj4did50rd3" path="res://assets/ui/fonts/cruft.ttf" id="5_1ffgs"]
 [ext_resource type="FontFile" uid="uid://cl5qaxjw1yak7" path="res://assets/ui/fonts/Portmanteau-Regular.otf" id="5_0425m"]
 [ext_resource type="PackedScene" uid="uid://djy03droafm57" path="res://scenes/ui/settings.tscn" id="6_kbldp"]
 [ext_resource type="Texture2D" uid="uid://b182731ol6f86" path="res://assets/ui/icons/discord_w.svg" id="7_5b6w6"]
 [ext_resource type="AudioStream" uid="uid://cbm5kxdfa2xvu" path="res://assets/sounds/music/main_menu2.mp3" id="7_mo6k3"]
+[ext_resource type="Texture2D" uid="uid://bpgkcxusa5trg" path="res://assets/ui/icons/itchio-textless-pink.svg" id="8_8ekit"]
 [ext_resource type="AudioStream" uid="uid://npswqgb2f3yi" path="res://assets/sounds/sfx/Firewood Loop.wav" id="8_lgtuu"]
 [ext_resource type="AudioStream" uid="uid://mi3qbnnjh42n" path="res://assets/sounds/sfx/hover_mouse.mp3" id="9_3rmti"]
 [ext_resource type="AudioStream" uid="uid://bpixoad5ramlu" path="res://assets/sounds/music/Light Rain Ambience Loop.mp3" id="9_psed8"]
 [ext_resource type="AudioStream" uid="uid://d2fhtn4o6qxm5" path="res://assets/sounds/sfx/startnewgame_impact.mp3" id="11_ld470"]
-[ext_resource type="Texture2D" uid="uid://xx8lfdd8ebag" path="res://Astrades_studio_logo.png" id="12_e4lwa"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_66ycg"]
 line_spacing = 2.465
@@ -20,6 +20,11 @@ font = ExtResource("5_0425m")
 font_size = 48
 shadow_size = 0
 shadow_offset = Vector2(0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6oe2c"]
+content_margin_left = 10.0
+bg_color = Color(0.0945844, 0.0699015, 0.0705314, 0.607843)
+border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dr1lg"]
 bg_color = Color(0.29, 0.248047, 0.2088, 0.266667)
@@ -34,10 +39,8 @@ expand_margin_right = 23.0
 expand_margin_bottom = 7.0
 shadow_color = Color(0, 0, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6oe2c"]
-content_margin_left = 10.0
-bg_color = Color(0.0945844, 0.0699015, 0.0705314, 0.607843)
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n4uci"]
+load_path = "res://.godot/imported/Astrades_studio_logo.png-1bc3aa6a77f8987dee02a9e78fa6cc32.ctex"
 
 [sub_resource type="LabelSettings" id="LabelSettings_0wuxp"]
 font_size = 32
@@ -161,8 +164,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("5_1ffgs")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6oe2c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 toggle_mode = true
 action_mode = 0
 text = "START"
@@ -175,8 +178,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("5_1ffgs")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6oe2c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 text = "SETTINGS"
 flat = true
 alignment = 0
@@ -187,8 +190,8 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("5_1ffgs")
 theme_override_font_sizes/font_size = 20
-theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6oe2c")
+theme_override_styles/focus = SubResource("StyleBoxFlat_dr1lg")
 text = "QUIT"
 flat = true
 alignment = 0
@@ -223,12 +226,12 @@ theme_override_constants/margin_bottom = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MarginContainer"]
 layout_mode = 2
+size_flags_vertical = 8
 theme_override_constants/separation = 50
 alignment = 2
 
 [node name="CreditsButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 text = "Credits"
@@ -236,7 +239,6 @@ flat = true
 
 [node name="DiscordButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/h_separation = 20
 theme_override_constants/icon_max_width = 50
@@ -248,10 +250,10 @@ flat = true
 [node name="SteamButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 visible = false
 layout_mode = 2
-size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
-text = "Steam*"
+text = "Try our other games!"
+icon = ExtResource("8_8ekit")
 flat = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
@@ -313,7 +315,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("12_e4lwa")
+texture = SubResource("CompressedTexture2D_n4uci")
 expand_mode = 5
 stretch_mode = 5
 
