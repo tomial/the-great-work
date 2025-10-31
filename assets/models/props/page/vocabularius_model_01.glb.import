@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ccagl42jg7dfi"
+uid="uid://b5m6fjwfrqvu0"
 path="res://.godot/imported/vocabularius_model_01.glb-3e86263b4caec5a2302a965f76353e47.scn"
 
 [deps]
@@ -38,5 +38,5 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=1
+gltf/naming_version=0
 gltf/embedded_image_handling=1

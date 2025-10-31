@@ -9,14 +9,14 @@ frequency = 0.015
 fractal_gain = 0.7
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0x7g5"]
-seamless = true
-color_ramp = SubResource("Gradient_bjr4o")
 noise = SubResource("FastNoiseLite_ahmwd")
+color_ramp = SubResource("Gradient_bjr4o")
+seamless = true
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xiaa0"]
-seamless = true
-color_ramp = SubResource("Gradient_bjr4o")
 noise = SubResource("FastNoiseLite_ahmwd")
+color_ramp = SubResource("Gradient_bjr4o")
+seamless = true
 
 [sub_resource type="Gradient" id="Gradient_ou6rp"]
 

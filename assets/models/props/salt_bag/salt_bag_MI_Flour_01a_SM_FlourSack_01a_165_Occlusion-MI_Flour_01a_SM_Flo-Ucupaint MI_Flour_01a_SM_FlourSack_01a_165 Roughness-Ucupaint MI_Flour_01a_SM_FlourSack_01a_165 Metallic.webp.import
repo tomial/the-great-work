@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg2squtdtywh6"
+uid="uid://dwo1qnnftkqhs"
 path.s3tc="res://.godot/imported/salt_bag_MI_Flour_01a_SM_FlourSack_01a_165_Occlusion-MI_Flour_01a_SM_Flo-Ucupaint MI_Flour_01a_SM_FlourSack_01a_165 Roughness-Ucupaint MI_Flour_01a_SM_FlourSack_01a_165 Metallic.webp-8f7b54b38085b5f401aba020310cce77.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "6d3f803721524472a6fd0ca04cf12c62"
 }
 
 [deps]

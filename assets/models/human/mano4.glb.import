@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://8uw5hsm6o67k"
+uid="uid://47mts1mbvhit"
 path="res://.godot/imported/mano4.glb-60bc53465f53df728c3135a30b9e6bfd.scn"
 
 [deps]
@@ -38,5 +38,5 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=1
+gltf/naming_version=0
 gltf/embedded_image_handling=1

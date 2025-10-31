@@ -7,8 +7,8 @@ colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_55e0e"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1ngoe"]
-color_ramp = SubResource("Gradient_oshcx")
 noise = SubResource("FastNoiseLite_55e0e")
+color_ramp = SubResource("Gradient_oshcx")
 
 [resource]
 transparency = 1

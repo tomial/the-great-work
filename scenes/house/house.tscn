@@ -149,7 +149,7 @@
 [ext_resource type="Texture2D" uid="uid://cf7lhh86e8nhc" path="res://assets/models/props/toilet/MI_Metalware_01a_SM_Metalware_04a_240_Occlusion-MI_Metalware_01.webp" id="145_3wywb"]
 [ext_resource type="ArrayMesh" uid="uid://cigdax48g56b0" path="res://assets/models/old_west/unused/vol3/meshes/old west 3_webp_SM_Lantern_01a3.res" id="145_gcmkp"]
 [ext_resource type="ArrayMesh" uid="uid://cwmpvgk4mkg2b" path="res://assets/models/old_west/unused/vol3/meshes/old west 3_webp_SM_Lantern_01a5.res" id="146_3bjut"]
-[ext_resource type="Texture2D" uid="uid://cv82hsi2rl4tk" path="res://assets/models/props/toilet/MI_Metalware_01a_SM_Metalware_04a_240_Normal.webp" id="146_w5pc4"]
+[ext_resource type="Texture2D" uid="uid://crsn3w4m7xvds" path="res://assets/models/props/toilet/MI_Metalware_01a_SM_Metalware_04a_240_Normal.webp" id="146_w5pc4"]
 [ext_resource type="Texture2D" uid="uid://dw3ga0xixewag" path="res://assets/models/props/toilet/Inst_Bucket_01_BaseColor.webp" id="147_lo02b"]
 [ext_resource type="ArrayMesh" uid="uid://bevgjkwamif7x" path="res://assets/models/old_west/unused/vol1/meshes/old west 1_webp_SM_Dresser_03a.res" id="147_usirk"]
 [ext_resource type="Texture2D" uid="uid://b2ne1if43ywma" path="res://assets/models/props/toilet/T_Bucket_ARM_01.webp" id="148_kvg7v"]
