@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://2sji10d8blul"]
+[gd_scene load_steps=20 format=3 uid="uid://2sji10d8blul"]
 
 [ext_resource type="Script" uid="uid://pwermckuus53" path="res://scenes/ui/main_menu.gd" id="1_6645d"]
 [ext_resource type="VideoStream" uid="uid://e76cxrbf3ppq" path="res://assets/videos/main_menu_render.ogv" id="3_83lyj"]
@@ -8,9 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://djy03droafm57" path="res://scenes/ui/settings.tscn" id="6_kbldp"]
 [ext_resource type="Texture2D" uid="uid://b182731ol6f86" path="res://assets/ui/icons/discord_w.svg" id="7_5b6w6"]
 [ext_resource type="AudioStream" uid="uid://cbm5kxdfa2xvu" path="res://assets/sounds/music/main_menu2.mp3" id="7_mo6k3"]
-[ext_resource type="Texture2D" uid="uid://bpgkcxusa5trg" path="res://assets/ui/icons/itchio-textless-pink.svg" id="8_8ekit"]
 [ext_resource type="AudioStream" uid="uid://npswqgb2f3yi" path="res://assets/sounds/sfx/Firewood Loop.wav" id="8_lgtuu"]
+[ext_resource type="Texture2D" uid="uid://cy1stecbhfrn2" path="res://assets/ui/icons/chat-heart-fill.svg" id="8_n4uci"]
 [ext_resource type="AudioStream" uid="uid://mi3qbnnjh42n" path="res://assets/sounds/sfx/hover_mouse.mp3" id="9_3rmti"]
+[ext_resource type="Texture2D" uid="uid://brp81guswc16b" path="res://assets/ui/icons/itchio-textless-white.svg" id="9_877pj"]
 [ext_resource type="AudioStream" uid="uid://bpixoad5ramlu" path="res://assets/sounds/music/Light Rain Ambience Loop.mp3" id="9_psed8"]
 [ext_resource type="AudioStream" uid="uid://d2fhtn4o6qxm5" path="res://assets/sounds/sfx/startnewgame_impact.mp3" id="11_ld470"]
 
@@ -225,21 +226,23 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 150.11)
 layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 50
 alignment = 2
 
 [node name="CreditsButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "Credits"
 flat = true
 
 [node name="DiscordButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_horizontal = 3
 theme_override_constants/h_separation = 20
 theme_override_constants/icon_max_width = 50
 theme_override_font_sizes/font_size = 32
@@ -247,14 +250,27 @@ text = "Discord"
 icon = ExtResource("7_5b6w6")
 flat = true
 
-[node name="SteamButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
-visible = false
+[node name="LinkedTreeButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(316.205, 0)
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/icon_max_width = 50
 theme_override_font_sizes/font_size = 32
-text = "Try our other games!"
-icon = ExtResource("8_8ekit")
+text = "Our Socials"
+icon = ExtResource("8_n4uci")
 flat = true
+expand_icon = true
+
+[node name="ItchButton" type="Button" parent="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(538.975, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 36
+text = "Try our other games!"
+icon = ExtResource("9_877pj")
+flat = true
+expand_icon = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_mo6k3")
@@ -395,3 +411,5 @@ text = "For the Pirate Game Jam 15, 2024"
 [connection signal="pressed" from="HBoxContainer/Control/VBoxContainer2/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="button_down" from="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/DiscordButton" to="." method="_on_discord_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/LinkedTreeButton" to="." method="_on_linked_tree_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/ItchButton" to="." method="_on_itch_button_pressed"]
