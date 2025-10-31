@@ -20,5 +20,4 @@ dialog_text = "I need to get rid of it. That recipe for an illuminant could be u
 
 [resource]
 script = ExtResource("2_hccjr")
-dialog_id = &""
 dialog = Array[ExtResource("1_ebib6")]([SubResource("Resource_psfg1"), SubResource("Resource_n8440"), SubResource("Resource_6h5q2")])

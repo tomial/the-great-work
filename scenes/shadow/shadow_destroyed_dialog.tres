@@ -15,5 +15,4 @@ dialog_text = "You shall perish before you finish your task. I will make sure of
 
 [resource]
 script = ExtResource("2_dyejq")
-dialog_id = &""
 dialog = Array[ExtResource("1_1wpje")]([SubResource("Resource_bgmv0"), SubResource("Resource_h7ayd")])
