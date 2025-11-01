@@ -1,7 +1,51 @@
-[gd_scene load_steps=6 format=3 uid="uid://b6ywkts6xd78k"]
+[gd_scene load_steps=13 format=3 uid="uid://b6ywkts6xd78k"]
 
-[ext_resource type="Script" path="res://scenes/layers/intro_cutscene.gd" id="1_px0tu"]
+[ext_resource type="Script" uid="uid://wcvk4drhsvyj" path="res://scenes/layers/intro_cutscene.gd" id="1_px0tu"]
 [ext_resource type="FontFile" uid="uid://dvgj4did50rd3" path="res://assets/ui/fonts/cruft.ttf" id="2_akps3"]
+[ext_resource type="Texture2D" uid="uid://dknmd2jpbv446" path="res://assets/images/salt_symbol_inv.png" id="3_l2l2n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m0qen"]
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_l2l2n"]
+resource_name = "show_skip"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%SubtitleLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.52, 1.9, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hcb01"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("%SubtitleLabel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ivrsd"]
+_data = {
+&"RESET": SubResource("Animation_hcb01"),
+&"show_skip": SubResource("Animation_l2l2n")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_l2l2n"]
+font_size = 32
 
 [sub_resource type="Animation" id="Animation_yaypw"]
 length = 0.001
@@ -61,9 +105,12 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ld6xd"]
 _data = {
-"RESET": SubResource("Animation_yaypw"),
-"loading": SubResource("Animation_hdbxu")
+&"RESET": SubResource("Animation_yaypw"),
+&"loading": SubResource("Animation_hdbxu")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_hcb01"]
+font_size = 46
 
 [node name="IntroCutscene" type="CanvasLayer"]
 script = ExtResource("1_px0tu")
@@ -82,8 +129,8 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -12.0
-offset_bottom = 207.0
+offset_top = 172.0
+offset_bottom = 391.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -94,6 +141,12 @@ unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 text = "Press Escape to skip"
+label_settings = SubResource("LabelSettings_m0qen")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/CenterContainer2"]
+libraries = {
+&"": SubResource("AnimationLibrary_ivrsd")
+}
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 anchors_preset = 15
@@ -118,6 +171,7 @@ custom_minimum_size = Vector2(400, 200)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_akps3")
 theme_override_font_sizes/font_size = 22
+label_settings = SubResource("LabelSettings_l2l2n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -133,7 +187,7 @@ theme_override_constants/margin_bottom = 65
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer"]
 root_node = NodePath("../..")
 libraries = {
-"": SubResource("AnimationLibrary_ld6xd")
+&"": SubResource("AnimationLibrary_ld6xd")
 }
 
 [node name="Loading" type="Label" parent="MarginContainer"]
@@ -141,6 +195,27 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Loading..."
+label_settings = SubResource("LabelSettings_hcb01")
 visible_characters = 0
 visible_characters_behavior = 1
 visible_ratio = 0.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+modulate = Color(0.40705615, 0.40705618, 0.40705615, 1)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -258.0
+offset_top = -264.0
+offset_right = -106.58826
+offset_bottom = -132.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+value = 100.0
+fill_mode = 4
+nine_patch_stretch = true
+texture_progress = ExtResource("3_l2l2n")

@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var subtitle_label: Label = %SubtitleLabel
 @onready var loading: Label = $MarginContainer/Loading
 @onready var animation_player: AnimationPlayer = $MarginContainer/AnimationPlayer
+@onready var texture_progress_bar: TextureProgressBar = $TextureProgressBar
 
 signal cinematic_finished
 signal next_line_requested
@@ -14,8 +15,9 @@ signal next_line_requested
 
 func _ready() -> void:
 	subtitle_label.hide()
-	cinematic_finished.connect(TransitionManager._on_cinematic_finished)
-	TransitionManager.preload_scene(GameManager.MAIN_SCENE)
+	cinematic_finished.connect(TransitionManager.allow_scene_change)
+	TransitionManager.load_scene(GameManager.MAIN_SCENE, true)
+	TransitionManager.progress_percentage.connect(update_loading_progress)
 	play_intro_cinematic()
 	loading.show()
 	animation_player.play("loading")
@@ -25,7 +27,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") or \
 	event.is_action_pressed("pause"):
 		skip_cinematic()
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") or \
+	event.is_action_pressed("ui_accept"):
 		show_skip_button()
 
 
@@ -112,3 +115,9 @@ func play_intro_cinematic() -> void:
 	var dialog_6 = load("res://assets/dialog/carriage intro/cutscene_dialog_6.tres")
 	await get_tree().create_timer(8).timeout
 	play_cinematic(dialog_6, text_duration)
+
+
+
+func update_loading_progress(progress: Array):
+	texture_progress_bar.value = (progress[0]*100)
+	

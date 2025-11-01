@@ -1,11 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://b37a0ifyboyf0"]
+[gd_scene load_steps=6 format=3 uid="uid://b37a0ifyboyf0"]
 
-[ext_resource type="Script" path="res://scenes/ui/pause_layer.gd" id="1_fchgq"]
+[ext_resource type="Script" uid="uid://owdlhgkt10ve" path="res://scenes/ui/pause_layer.gd" id="1_fchgq"]
 [ext_resource type="Theme" uid="uid://bux2gvd5li1x1" path="res://scenes/ui/solid_theme.tres" id="2_ecysl"]
 [ext_resource type="PackedScene" uid="uid://djy03droafm57" path="res://scenes/ui/settings.tscn" id="3_4cilj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3w4ly"]
 bg_color = Color(0.0240298, 0.0240298, 0.0240298, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_milul"]
+font_size = 66
 
 [node name="PauseLayer" type="CanvasLayer"]
 process_mode = 3
@@ -31,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="Control/PauseContainer"]
-custom_minimum_size = Vector2(250, 250)
+custom_minimum_size = Vector2(500, 500)
 layout_mode = 2
 
 [node name="Panel" type="Panel" parent="Control/PauseContainer/PanelContainer"]
@@ -124,6 +127,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="Control/QuitConfirmation/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "REALLY QUIT?"
+label_settings = SubResource("LabelSettings_milul")
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/QuitConfirmation/PanelContainer/MarginContainer/VBoxContainer"]

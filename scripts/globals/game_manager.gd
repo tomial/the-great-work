@@ -179,6 +179,8 @@ func _ready() -> void:
 
 
 func _input(event):
+	if event.is_action_pressed("release_mouse") and OS.is_debug_build():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action_pressed("interact") and current_state == GameState.PLAYING:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -193,13 +195,13 @@ func _input(event):
 # Gets connected from main menu
 func _on_new_game_requested():
 	current_state = GameState.PLAYING
-	TransitionManager.change_scene_to_file(INTRO_CUTSCENE)
+	TransitionManager.load_scene(INTRO_CUTSCENE)
 
 
 func _on_game_over():
 	bad_ending = true
 	clear_arrays()
-	TransitionManager.change_scene_to_file(GAME_OVER_SCENE)
+	TransitionManager.load_scene(GAME_OVER_SCENE)
 	current_state = GameState.MAIN_MENU
 
 
@@ -348,7 +350,7 @@ func _on_stone_consumed():
 	clear_arrays()
 	ovani_player.FadeVolume(-80, 3)
 	good_ending = true
-	TransitionManager.change_scene_to_file(GAME_OVER_SCENE)
+	TransitionManager.load_scene(GAME_OVER_SCENE)
 
 
 func _on_shadow_distance_changed(distance: float):

@@ -352,8 +352,9 @@ _data = {
 &"swallow": SubResource("Animation_qv0sh")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ekw6g"]
-size = Vector3(0.609619, 2.30396, 0.542969)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_18n5l"]
+height = 2.3010254
+radius = 0.30664063
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_an4li"]
 size = Vector3(0.618164, 1.18817, 0.539063)
@@ -440,7 +441,7 @@ transform = Transform3D(0.999918, 0.0128453, 0, -0.0128453, 0.999918, 0, 0, 0, 1
 visible = false
 
 [node name="Tool" type="MeshInstance3D" parent="Body/Head/CameraMarker3D/Camera3D/EndingStuff"]
-transform = Transform3D(1, 0, 0, 0, 0.165495, 0.986211, 0, -0.986211, 0.165495, 0.240645, -0.397239, -0.460735)
+transform = Transform3D(1, 0, 0, 0, 0.16549492, 0.986211, 0, -0.986211, 0.16549492, 0.240645, -0.397239, -0.460735)
 rotation_edit_mode = 1
 visible = false
 mesh = ExtResource("7_wu06n")
@@ -475,7 +476,7 @@ foot_profile = ExtResource("3_yrwvo")
 
 [node name="CollisionShapeNormal" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14792, 0)
-shape = SubResource("BoxShape3D_ekw6g")
+shape = SubResource("CylinderShape3D_18n5l")
 
 [node name="CollisionShapeCrouch" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60639, 0)
@@ -641,6 +642,7 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="HUDLayer/MarginContainer/Controls/VBoxContainer"]
+visible = false
 layout_mode = 2
 mouse_filter = 2
 

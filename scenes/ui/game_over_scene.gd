@@ -26,7 +26,7 @@ func _ready() -> void:
 func _on_retry_button_pressed() -> void:
 	GameManager.reset_progress()
 	GameManager.clear_arrays()
-	TransitionManager.change_scene_to_file(GameManager.MAIN_SCENE)
+	TransitionManager.load_scene(GameManager.MAIN_SCENE)
 
 
 func _on_quit_button_pressed() -> void:
@@ -34,4 +34,4 @@ func _on_quit_button_pressed() -> void:
 
 
 func _on_video_finished():
-	TransitionManager.change_scene_to_file(CREDITS)
+	TransitionManager.load_scene(CREDITS)

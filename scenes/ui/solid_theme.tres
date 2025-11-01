@@ -75,7 +75,7 @@ axis_stretch_vertical = 2
 draw_center = false
 
 [resource]
-Button/font_sizes/font_size = 16
+Button/font_sizes/font_size = 32
 Button/styles/focus = SubResource("StyleBoxFlat_dmtpp")
 Button/styles/hover = SubResource("StyleBoxFlat_0laiq")
 Button/styles/normal = SubResource("StyleBoxEmpty_dl0un")
