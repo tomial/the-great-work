@@ -1,8 +1,7 @@
-[gd_scene load_steps=35 format=3 uid="uid://bi2r2nphbktxx"]
+[gd_scene load_steps=32 format=3 uid="uid://bi2r2nphbktxx"]
 
 [ext_resource type="Script" uid="uid://ch7nysxrfxpwr" path="res://scenes/alchemy/test_lab.gd" id="1_18hx6"]
 [ext_resource type="ArrayMesh" uid="uid://dex6gs4e4jwty" path="res://scenes/house/dining.tres" id="1_kjhw4"]
-[ext_resource type="PackedScene" uid="uid://bxs4twycctyd3" path="res://scenes/alchemy/still.tscn" id="2_usfn0"]
 [ext_resource type="PackedScene" uid="uid://c3bvquq5q4o5a" path="res://scenes/alchemy/furnace.tscn" id="3_kdp85"]
 [ext_resource type="PackedScene" uid="uid://bfcsgna6rb617" path="res://scenes/alchemy/mortar.tscn" id="4_pc5y6"]
 [ext_resource type="PackedScene" uid="uid://dfx4lp3vs1ref" path="res://scenes/alchemy/cauldron.tscn" id="5_5qm7l"]
@@ -16,9 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bym2gmi7y6o27" path="res://scenes/alchemy/flare.tscn" id="13_ijyn7"]
 [ext_resource type="PackedScene" uid="uid://dh1ejx73ha3y1" path="res://scenes/alchemy/ingredients/purified_sulfur.tscn" id="14_aemo4"]
 [ext_resource type="PackedScene" uid="uid://fk6dcg01x2oq" path="res://scenes/alchemy/ingredients/silver.tscn" id="16_v3cs8"]
-[ext_resource type="PackedScene" uid="uid://cqsp0rwu7i28e" path="res://scenes/alchemy/dispenser.tscn" id="19_of1ck"]
 [ext_resource type="PackedScene" uid="uid://oci7xuyj8k7q" path="res://scenes/ui/subtitle_layer.tscn" id="20_aw3yg"]
-[ext_resource type="PackedScene" uid="uid://cuib3e7qbheb2" path="res://scenes/props/page.tscn" id="20_fwnm8"]
 [ext_resource type="PackedScene" uid="uid://d16g48k8u865c" path="res://scenes/ui/dialog_layer.tscn" id="20_onw05"]
 [ext_resource type="PackedScene" uid="uid://d3k5uk73h71xr" path="res://scenes/props/book.tscn" id="22_h6p0o"]
 [ext_resource type="PackedScene" uid="uid://b37a0ifyboyf0" path="res://scenes/ui/pause_layer.tscn" id="22_phwuf"]
@@ -100,9 +97,6 @@ shape = SubResource("ConvexPolygonShape3D_vgynt")
 transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0.73298, 0.520226)
 
 [node name="Tools" type="Node3D" parent="."]
-
-[node name="Still" parent="Tools" instance=ExtResource("2_usfn0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.98485, 0.00355107, -3.89527)
 
 [node name="Furnace" parent="Tools" instance=ExtResource("3_kdp85")]
 transform = Transform3D(0.116705, 0, -0.993167, 0, 1, 0, 0.993167, 0, 0.116705, -4.32224, 0, -3.71874)
@@ -217,31 +211,6 @@ transform = Transform3D(0.0671812, -0.707328, 0.703686, 0, 0.705279, 0.70893, -0
 
 [node name="Silver3" parent="Ingredients" instance=ExtResource("16_v3cs8")]
 transform = Transform3D(0.0671812, -0.707328, 0.703686, 0, 0.705279, 0.70893, -0.997741, -0.0476268, 0.0473815, -1.79689, 0.133155, -0.347276)
-
-[node name="Dispensers" type="Node3D" parent="."]
-
-[node name="Pot" parent="Dispensers" instance=ExtResource("19_of1ck")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.712825, 0, 2.23905)
-ingredient_type = 4
-
-[node name="Pot2" parent="Dispensers" instance=ExtResource("19_of1ck")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7918, 0, 0.780551)
-ingredient_type = 17
-
-[node name="Pot3" parent="Dispensers" instance=ExtResource("19_of1ck")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.97639, 0, 2.50765)
-ingredient_type = 12
-
-[node name="Pot5" parent="Dispensers" instance=ExtResource("19_of1ck")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.34395, 0, 2.55244)
-ingredient_type = 11
-
-[node name="Pot4" parent="Dispensers" instance=ExtResource("19_of1ck")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82097, 0, 1.94452)
-ingredient_type = 6
-
-[node name="Page" parent="Dispensers" instance=ExtResource("20_fwnm8")]
-transform = Transform3D(0.324858, 0, 0, 0, 0.324858, 0, 0, 0, 0.324858, 0, 0.444097, 2.31662)
 
 [node name="IngredientsScene" parent="." instance=ExtResource("26_57agx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.74375, 0.150933, -3.70244)

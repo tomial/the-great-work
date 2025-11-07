@@ -1,20 +1,20 @@
 [gd_scene load_steps=20 format=3 uid="uid://oy23q6xh7wmx"]
 
-[ext_resource type="Script" path="res://scenes/fireplace_off.gd" id="1_kwkhg"]
-[ext_resource type="ArrayMesh" uid="uid://73slyioou4nq" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Fireplace_19f.res" id="2_aewrb"]
+[ext_resource type="Script" uid="uid://dcpslvixfvasr" path="res://scenes/fireplace_off.gd" id="1_kwkhg"]
 [ext_resource type="PackedScene" uid="uid://dr1byn8k8aawh" path="res://scenes/fx/fire_candle.tscn" id="2_arwfm"]
-[ext_resource type="ArrayMesh" uid="uid://demwkgaymb77s" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Wood_Pile_01w.res" id="3_768qj"]
+[ext_resource type="ArrayMesh" uid="uid://c3um6ju4nkyyf" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Fireplace_19f.res" id="2_w0w6x"]
+[ext_resource type="ArrayMesh" uid="uid://cqu7s0ll5ca5a" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Wood_Pile_01w.res" id="3_pdc83"]
 [ext_resource type="AudioStream" uid="uid://npswqgb2f3yi" path="res://assets/sounds/sfx/Firewood Loop.wav" id="3_stg1k"]
-[ext_resource type="ArrayMesh" uid="uid://dff0polvql8km" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Wood_Pile_01x.res" id="4_1u7bk"]
-[ext_resource type="Script" path="res://scripts/classes/interaction_component.gd" id="4_wi5nu"]
-[ext_resource type="ArrayMesh" uid="uid://j46cb1311w1d" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Wood_Pile_01q.res" id="5_12115"]
-[ext_resource type="ArrayMesh" uid="uid://ex08f6jiwme" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Fireplace_19e.res" id="6_dkm3n"]
+[ext_resource type="ArrayMesh" uid="uid://cdd2fn6oee0n1" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Wood_Pile_01x.res" id="4_05skk"]
+[ext_resource type="Script" uid="uid://bltlqwsfqgajc" path="res://scripts/classes/interaction_component.gd" id="4_wi5nu"]
+[ext_resource type="ArrayMesh" uid="uid://1oe2oc06k4c7" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Wood_Pile_01q.res" id="5_b1ete"]
+[ext_resource type="ArrayMesh" uid="uid://bnlg61sqq1quj" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Fireplace_19e.res" id="6_gwomv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a84i2"]
 size = Vector3(0.75238, 0.202576, 0.334229)
 
 [sub_resource type="Curve" id="Curve_w663s"]
-max_value = 3.0
+_limits = [0.0, 3.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
@@ -105,8 +105,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bvbh4"]
 _data = {
-"Emission": SubResource("Animation_yxito"),
-"RESET": SubResource("Animation_pya5x")
+&"Emission": SubResource("Animation_yxito"),
+&"RESET": SubResource("Animation_pya5x")
 }
 
 [node name="Fireplace" type="StaticBody3D"]
@@ -115,36 +115,36 @@ script = ExtResource("1_kwkhg")
 
 [node name="Fireplace_OFF" type="MeshInstance3D" parent="."]
 transform = Transform3D(-5.19055e-08, 0, 1.18746, 0, 1.18746, 0, -1.18746, 0, -5.19055e-08, 0.00148456, 0.000149429, -0.00406817)
-mesh = ExtResource("2_aewrb")
+mesh = ExtResource("2_w0w6x")
 
 [node name="on" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(-0.0844679, -0.112887, 0.647436, 0.550065, -0.461007, 0.022178, 0.352794, 0.69176, 0.120433, 0.110787, 0.206786, -0.0891762)
-mesh = ExtResource("3_768qj")
+mesh = ExtResource("3_pdc83")
 skeleton = NodePath("../..")
 
 [node name="on2" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(-0.108476, 0.0144797, 0.77795, -0.0120157, 0.65759, -0.0202643, -0.621857, -0.015232, -0.135313, 0.147008, 0.144491, 0.070581)
-mesh = ExtResource("4_1u7bk")
+mesh = ExtResource("4_05skk")
 skeleton = NodePath("../..")
 
 [node name="FireplaceLibraryWebpSmWoodPile01q" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(0.643338, -0.161829, -0.498862, -0.19596, -0.813114, -0.0912248, -0.328706, 0.168015, -0.921979, 0.077342, 0.289562, -0.0295836)
-mesh = ExtResource("5_12115")
+mesh = ExtResource("5_b1ete")
 skeleton = NodePath("../..")
 
 [node name="FireplaceLibraryWebpSmWoodPile01x" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(-0.432322, -0.130302, 0.543919, 0.0759838, 0.380239, 0.301421, -0.643086, 0.132524, -0.330042, -0.0491546, 0.221174, 0.0960192)
-mesh = ExtResource("4_1u7bk")
+mesh = ExtResource("4_05skk")
 skeleton = NodePath("../..")
 
 [node name="FireplaceLibraryWebpSmWoodPile01x2" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(0.121987, 0.0422524, 0.594483, 0.446272, -0.27506, -0.0473506, 0.398038, 0.295443, -0.129103, -0.129247, 0.190305, 0.000308089)
-mesh = ExtResource("4_1u7bk")
+mesh = ExtResource("4_05skk")
 skeleton = NodePath("../..")
 
 [node name="FireplaceLibraryWebpSmWoodPile01x3" type="MeshInstance3D" parent="Fireplace_OFF"]
 transform = Transform3D(-0.171451, -0.010518, 0.916785, 0.368705, -0.607664, 0.101524, 0.610808, 0.363855, 0.196054, -0.0547628, 0.264257, -0.0747776)
-mesh = ExtResource("4_1u7bk")
+mesh = ExtResource("4_05skk")
 skeleton = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -153,7 +153,8 @@ shape = SubResource("BoxShape3D_a84i2")
 
 [node name="Fireplace_ON" type="MeshInstance3D" parent="."]
 transform = Transform3D(-5.19055e-08, 0, 1.18746, 0, 1.18746, 0, -1.18746, 0, -5.19055e-08, 0.00148456, 0.000149429, -0.00406817)
-mesh = ExtResource("6_dkm3n")
+visible = false
+mesh = ExtResource("6_gwomv")
 
 [node name="Fireplace2" type="OmniLight3D" parent="Fireplace_ON"]
 transform = Transform3D(0.838044, -0.0282167, 0.0779564, -1.80388e-08, 0.791859, 0.286618, -0.0829059, -0.285225, 0.788012, 0.00714272, 0.420779, 0.401649)
@@ -202,5 +203,5 @@ script = ExtResource("4_wi5nu")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("")
 libraries = {
-"": SubResource("AnimationLibrary_bvbh4")
+&"": SubResource("AnimationLibrary_bvbh4")
 }

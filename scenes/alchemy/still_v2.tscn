@@ -1,13 +1,13 @@
 [gd_scene load_steps=17 format=3 uid="uid://okn1cgfhsslw"]
 
-[ext_resource type="Material" path="res://assets/models/materials/furnace_material.tres" id="1_ld01r"]
+[ext_resource type="Material" uid="uid://ba33p0osun3a1" path="res://assets/models/materials/furnace_material.tres" id="1_ld01r"]
 [ext_resource type="ArrayMesh" uid="uid://cflatmo6fjgsj" path="res://assets/models/tools/still/still_01_Mesh_060.res" id="2_uktcs"]
 [ext_resource type="ArrayMesh" uid="uid://oxusc2ry2hto" path="res://assets/models/tools/still/still_01_SM_Flask_01_002.res" id="3_m4odx"]
 [ext_resource type="PackedScene" uid="uid://dsm7lxrw0sdi5" path="res://scenes/alchemy/flask.tscn" id="4_db3f5"]
 [ext_resource type="ArrayMesh" uid="uid://0n0grneh3c46" path="res://assets/models/tools/still/still_01_SM_WineBottle_05_001.res" id="5_uswe3"]
 [ext_resource type="Material" uid="uid://caadkhd8x7eck" path="res://assets/models/house/materials/wood_stairs.tres" id="6_bgcbd"]
 [ext_resource type="ArrayMesh" uid="uid://drulmn3f1hagf" path="res://assets/models/tools/still/still_01_SM_Stool_01_002.res" id="7_jlsm4"]
-[ext_resource type="ArrayMesh" uid="uid://c770kx8xr5ma4" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_IronStove_01c.res" id="8_jcuc5"]
+[ext_resource type="ArrayMesh" uid="uid://c770kx8xr5ma4" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_IronStove_01c.res" id="8_jcuc5"]
 [ext_resource type="PackedScene" uid="uid://dr1byn8k8aawh" path="res://scenes/fx/fire_candle.tscn" id="9_nt0yw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q21yj"]

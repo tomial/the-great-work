@@ -1,10 +1,10 @@
 [gd_scene load_steps=38 format=4 uid="uid://c3bvquq5q4o5a"]
 
-[ext_resource type="Script" path="res://scripts/classes/interaction_component.gd" id="1_ef1cu"]
-[ext_resource type="Script" path="res://scripts/classes/tool.gd" id="1_hlpvv"]
+[ext_resource type="Script" uid="uid://bltlqwsfqgajc" path="res://scripts/classes/interaction_component.gd" id="1_ef1cu"]
+[ext_resource type="Script" uid="uid://bhds4ac1vowx1" path="res://scripts/classes/tool.gd" id="1_hlpvv"]
 [ext_resource type="AudioStream" uid="uid://cveifhe06tf8i" path="res://assets/sounds/sfx/light_fireplace.mp3" id="3_2ka3l"]
 [ext_resource type="AudioStream" uid="uid://npswqgb2f3yi" path="res://assets/sounds/sfx/Firewood Loop.wav" id="4_cocfm"]
-[ext_resource type="ArrayMesh" uid="uid://c56wtsmeohxa1" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Wood_Pile_01m.res" id="5_cmhxh"]
+[ext_resource type="ArrayMesh" uid="uid://c56wtsmeohxa1" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Wood_Pile_01m.res" id="5_cmhxh"]
 [ext_resource type="Material" uid="uid://cc8atmlct5a3" path="res://scenes/fx/wood_fire.tres" id="6_l5rwk"]
 [ext_resource type="Texture2D" uid="uid://dsbyymy4ogjxl" path="res://assets/models/furnace_MI_Stove_01a_BaseColor.webp" id="6_q808q"]
 [ext_resource type="Material" uid="uid://cqlnw47n64uu0" path="res://assets/models/materials/fire_animation.tres" id="7_h35ud"]

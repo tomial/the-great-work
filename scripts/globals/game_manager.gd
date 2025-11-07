@@ -121,6 +121,7 @@ var retro_filter : bool = false:
 		else:
 			brightness = clamp(remap(brightness, 1.0, 2.0, 2., 3.8), 2.0, 3.8)
 
+@warning_ignore_start("unused_signal")
 # UI Signals
 signal retro_filter_signal(value : bool)
 signal interaction_label_updated(string : String)
