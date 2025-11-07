@@ -18,6 +18,7 @@ func _ready() -> void:
 	cinematic_finished.connect(TransitionManager.allow_scene_change)
 	TransitionManager.load_scene(GameManager.MAIN_SCENE, true)
 	TransitionManager.progress_percentage.connect(update_loading_progress)
+	TransitionManager.loading_finished.connect(update_loading_progress.bind([1.0]))
 	play_intro_cinematic()
 	loading.show()
 	animation_player.play("loading")
@@ -119,5 +120,5 @@ func play_intro_cinematic() -> void:
 
 
 func update_loading_progress(progress: Array):
-	texture_progress_bar.value = (progress[0]*100)
+	texture_progress_bar.value = ceil(progress[0]*100)
 	

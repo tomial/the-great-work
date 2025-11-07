@@ -59,3 +59,4 @@ func hide_text():
 	name_label.text = ""
 	text_label.text = "???"
 	dialog_finished.emit()
+	

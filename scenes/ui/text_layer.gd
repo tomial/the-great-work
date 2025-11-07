@@ -4,12 +4,7 @@ extends CanvasLayer
 @export var audio_delay : float = 0.5
 
 @onready var texture_rect: TextureRect = %TextureRect
-@onready var back_button: Button = %BackButton
-@onready var previous_button: Button = %PreviousButton
-@onready var next_button: Button = %NextButton
-@onready var page_label: Label = %PageLabel
 
-#@onready var text_label: Label = %TextLabel
 
 var book : BookPages
 var book_page : int = 0:
@@ -21,7 +16,6 @@ var book_page : int = 0:
 
 
 func _ready() -> void:
-	back_button.pressed.connect(_on_back_button_pressed)
 	GameManager.text_layer = self
 	GameManager.request_book_UI.connect(show_book)
 	hide()
@@ -78,8 +72,8 @@ func hide_text():
 	GameManager.current_state = GameManager.GameState.PLAYING
 	if texture_rect.texture:
 		texture_rect.texture = null
-		SfxManager.play_sound(SfxManager.OPEN_BOOK, 0.0)
-
+		SfxManager.play_sound(SfxManager.OPEN_BOOK, 1.0)
+		
 var last_page : int = -1
 
 func show_book_page(_page : int):
@@ -90,11 +84,10 @@ func show_book_page(_page : int):
 	# If requesting the next page after book ends, hide the text
 	if book:
 		if _page > book.pages.size() -1:
-			hide_text.call_deferred()
+			hide_text()
 			return
 
 		book_page = _page
-		page_label.text = str(_page + 1) + "/" + str(book.pages.size())
 		show_page(book.pages[book_page])
 	else:
 		hide_text()

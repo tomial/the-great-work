@@ -1,9 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://d16g48k8u865c"]
+[gd_scene load_steps=15 format=3 uid="uid://d16g48k8u865c"]
 
-[ext_resource type="Script" path="res://scenes/layers/dialog_layer.gd" id="1_hnis6"]
-[ext_resource type="Script" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="2_bjys3"]
+[ext_resource type="Script" uid="uid://n76c2lddalas" path="res://scenes/layers/dialog_layer.gd" id="1_hnis6"]
+[ext_resource type="Script" uid="uid://dk3posigiguqu" path="res://addons/label_font_auto_sizer/label_auto_sizer.gd" id="2_bjys3"]
 [ext_resource type="Texture2D" uid="uid://b34ef23fhnisp" path="res://assets/ui/ui_spritesheet_white1x.png" id="2_j5dhc"]
-[ext_resource type="Texture2D" uid="uid://bwdjo0qv18r6d" path="res://assets/ui/Dialog box_UI elements-05.png" id="2_l3aak"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uvho"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -31,24 +30,14 @@ expand_margin_top = 115.0
 expand_margin_right = 455.0
 expand_margin_bottom = 70.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lv7sd"]
-texture = ExtResource("2_l3aak")
-texture_margin_left = 19.0
-texture_margin_top = 19.0
-texture_margin_right = 19.0
-texture_margin_bottom = 19.0
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
-draw_center = false
-
-[sub_resource type="LabelSettings" id="LabelSettings_eu15g"]
+[sub_resource type="LabelSettings" id="LabelSettings_8kyst"]
 font_size = 32
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 3
 shadow_color = Color(0, 0, 0, 0.647059)
 
-[sub_resource type="LabelSettings" id="LabelSettings_45fra"]
+[sub_resource type="LabelSettings" id="LabelSettings_d2goy"]
 font_size = 40
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
@@ -93,8 +82,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_u1a1g"]
 _data = {
-"RESET": SubResource("Animation_qxk7x"),
-"next_line_indication": SubResource("Animation_bhy6y")
+&"RESET": SubResource("Animation_qxk7x"),
+&"next_line_indication": SubResource("Animation_bhy6y")
 }
 
 [node name="DialogLayer" type="CanvasLayer"]
@@ -132,11 +121,6 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 4.32
 theme_override_styles/panel = SubResource("StyleBoxTexture_1nihw")
 
-[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer/PanelContainer"]
-visible = false
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_lv7sd")
-
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -152,7 +136,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "Placeholder name"
-label_settings = SubResource("LabelSettings_eu15g")
+label_settings = SubResource("LabelSettings_8kyst")
 autowrap_mode = 3
 clip_text = true
 script = ExtResource("2_bjys3")
@@ -167,7 +151,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Placeholder text"
-label_settings = SubResource("LabelSettings_45fra")
+label_settings = SubResource("LabelSettings_d2goy")
 horizontal_alignment = 1
 autowrap_mode = 3
 clip_text = true
@@ -207,5 +191,5 @@ size_flags_stretch_ratio = 0.2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_u1a1g")
+&"": SubResource("AnimationLibrary_u1a1g")
 }
