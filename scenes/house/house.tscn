@@ -1,4 +1,4 @@
-[gd_scene load_steps=373 format=4 uid="uid://droqlyqk5h663"]
+[gd_scene load_steps=377 format=4 uid="uid://droqlyqk5h663"]
 
 [ext_resource type="Script" uid="uid://cxp2pgqpdxqw2" path="res://scenes/house/house.gd" id="1_xsoq0"]
 [ext_resource type="Texture2D" uid="uid://bvvwv5ts1k42i" path="res://assets/models/house/T_colorPalette2048.png" id="2_3jksq"]
@@ -162,7 +162,8 @@
 [ext_resource type="ArrayMesh" uid="uid://p6u1s4atqd8m" path="res://assets/models/old_west/meshes/old west 1_webp_SM_Gear_Set_01e.res" id="157_4mci1"]
 [ext_resource type="ArrayMesh" uid="uid://dpsas4rfly0ns" path="res://assets/models/old_west/meshes/old west 1_webp_SM_Gear_Set_01d.res" id="158_fgohd"]
 [ext_resource type="ArrayMesh" uid="uid://dmpdhcg3re5rq" path="res://assets/models/old_west/meshes/old west 1_webp_SM_Toolbox_01a.res" id="159_iyb8e"]
-[ext_resource type="ArrayMesh" uid="uid://d2qfmfrmyp0er" path="res://assets/models/house/dekogon/fireplaces/meshes/FireplaceLibraryWebp_SM_Wood_Pile_01d.res" id="159_pime0"]
+[ext_resource type="ArrayMesh" uid="uid://d2qfmfrmyp0er" path="res://assets/models/house/logs/FireplaceLibraryWebp_SM_Wood_Pile_01d.res" id="159_pime0"]
+[ext_resource type="PackedScene" uid="uid://7bwy7o531t5j" path="res://scenes/fx/dust.tscn" id="164_0frv6"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_77ebu"]
 load_path = "res://.godot/imported/Bricks008_1K_Color.jpg-b8f2b4ccb338f2e456a38758080127a1.s3tc.ctex"
@@ -940,7 +941,6 @@ dialog_text = "I'm not going to turn back now that I'm so close."
 
 [sub_resource type="Resource" id="Resource_31sdi"]
 script = ExtResource("18_p0bjx")
-dialog_id = &""
 dialog = Array[ExtResource("17_8jtie")]([SubResource("Resource_2hcrh")])
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7vujv"]
@@ -2100,8 +2100,8 @@ domain_warp_fractal_type = 0
 domain_warp_fractal_octaves = 10
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xxm6p"]
-color_ramp = SubResource("Gradient_f46le")
 noise = SubResource("FastNoiseLite_jb4t2")
+color_ramp = SubResource("Gradient_f46le")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt7ts"]
 transparency = 1
@@ -2505,6 +2505,24 @@ points = PackedVector3Array(0.263245, 0.315163, 0.167657, -0.12117, 0.238233, -0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tvj3k"]
 size = Vector3(1.08398, 1, 0.506836)
+
+[sub_resource type="Curve" id="Curve_wmmal"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.20520233, 0.7509728), 0.0, 0.0, 0, 0, Vector2(0.9913295, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_0rr2m"]
+curve = SubResource("Curve_wmmal")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0frv6"]
+emission_shape_scale = Vector3(11.67, 1.75, 7.895)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+initial_velocity_max = 0.01
+gravity = Vector3(0, 0, 0)
+attractor_interaction_enabled = false
+alpha_curve = SubResource("CurveTexture_0rr2m")
+turbulence_noise_strength = 1.35
+turbulence_noise_scale = 1.136
 
 [node name="House" type="Node3D"]
 script = ExtResource("1_xsoq0")
@@ -2991,13 +3009,13 @@ transform = Transform3D(-1.24292, 0, 2.53518e-06, 0, 1.0204, 0, -3.15102e-06, 0,
 lod_bias = 0.2
 
 [node name="DoorStatic" parent="Doors/DoorScene" index="0"]
-transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 1.10044, 0)
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, 1.10044, 0)
 
 [node name="DoorScene3" parent="Doors" instance=ExtResource("26_faobc")]
 transform = Transform3D(3.55615e-06, 0, 1.03996, 0, 1.14038, 0, -1.34982, 0, 2.7398e-06, 8.81098, 0.120573, -0.473857)
 
 [node name="DoorStatic" parent="Doors/DoorScene3" index="0"]
-transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 1.10044, 0)
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, 1.10044, 0)
 basement_door = true
 locked = true
 
@@ -3013,7 +3031,7 @@ transform = Transform3D(1.38642, 0, -0.00820641, 0, 1.00975, 0, 0.00436817, 0, 1
 skeleton = NodePath("")
 
 [node name="DoorStatic" parent="Doors/DoorScene2" index="0"]
-transform = Transform3D(-1, 0, 2.53518e-06, 0, 1, 0, -2.53518e-06, 0, -1, 0, 1.10044, 0)
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 0, 1.10044, 0)
 
 [node name="door_002" parent="Doors/DoorScene2/DoorStatic" index="0"]
 transform = Transform3D(-1.0147, 0, 1.50996e-07, 0, 1, 0, -1.53215e-07, 0, -1, 0.00854778, -1.09242, 0)
@@ -4512,6 +4530,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.79436, -3.09605, -5.97442)
 
 [node name="Living_room_shelf_1" parent="." instance=ExtResource("150_sgjpq")]
 transform = Transform3D(-0.030529, 0.00872207, 0.999496, 0, 0.999962, -0.00872614, -0.999534, -0.000266401, -0.0305279, 0.105382, 1.4513, -5.07493)
+
+[node name="GPUParticles3D" parent="." instance=ExtResource("164_0frv6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.165356, 2.070912, -8.832118)
+cast_shadow = 0
+extra_cull_margin = 5.0
+process_material = SubResource("ParticleProcessMaterial_0frv6")
+
+[node name="GPUParticles3D6" parent="." instance=ExtResource("164_0frv6")]
+transform = Transform3D(0.9987161, -0.0008437877, 0.050649393, 0, 0.9998613, 0.016657073, -0.05065642, -0.016635688, 0.9985776, 3.1268144, -1.8278718, -2.9249897)
 
 [editable path="Doors/DoorScene"]
 [editable path="Doors/DoorScene3"]
