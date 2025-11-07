@@ -290,6 +290,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4o75j"]
 resource_name = "crouch"
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -297,8 +298,8 @@ tracks/0/path = NodePath("Body/Head:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(0, 0),
+"times": PackedFloat32Array(0, 0.03333333),
+"transitions": PackedFloat32Array(0.5, 0.5),
 "update": 0,
 "values": [Vector3(0, 2.0958, 0), Vector3(0, 1.401, 0)]
 }
