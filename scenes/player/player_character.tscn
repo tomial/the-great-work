@@ -353,9 +353,8 @@ _data = {
 &"swallow": SubResource("Animation_qv0sh")
 }
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_18n5l"]
-height = 2.3010254
-radius = 0.30664063
+[sub_resource type="BoxShape3D" id="BoxShape3D_18n5l"]
+size = Vector3(0.61816406, 2.307251, 0.54296875)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_an4li"]
 size = Vector3(0.618164, 1.18817, 0.539063)
@@ -476,8 +475,8 @@ script = ExtResource("2_wncd0")
 foot_profile = ExtResource("3_yrwvo")
 
 [node name="CollisionShapeNormal" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14792, 0)
-shape = SubResource("CylinderShape3D_18n5l")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1638502, 0)
+shape = SubResource("BoxShape3D_18n5l")
 
 [node name="CollisionShapeCrouch" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60639, 0)

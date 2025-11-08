@@ -271,5 +271,12 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
 		if current_state == State.RETREATING or current_state == State.INACTIVE:
 			return
-
+		#await look_at_skull_mesh(body)
 		GameManager.game_over.emit()
+
+func look_at_skull_mesh(player: Player):
+	var direction = (skull_mesh.global_position - player.global_position).normalized()
+	var target_rotation = Vector3(0, atan2(direction.x, direction.z), 0)
+	var tween : Tween = get_tree().create_tween()
+	tween.tween_property(player.camera, "rotation", target_rotation, 0.5)
+	await tween.finished
