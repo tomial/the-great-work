@@ -70,7 +70,7 @@
 [ext_resource type="Script" uid="uid://dwk2423xl0nb3" path="res://scripts/triggers/shadow_crawl.gd" id="41_lqb1m"]
 [ext_resource type="PackedScene" uid="uid://bpfk1h1b3fqr" path="res://scenes/props/old_book_01.tscn" id="44_00i07"]
 [ext_resource type="PackedScene" uid="uid://bym2gmi7y6o27" path="res://scenes/alchemy/flare.tscn" id="46_jqycg"]
-[ext_resource type="Material" path="res://assets/models/materials/burlap/burlap.tres" id="47_mgpkq"]
+[ext_resource type="Material" uid="uid://chdda5xevntv6" path="res://assets/models/materials/burlap/burlap.tres" id="47_mgpkq"]
 [ext_resource type="Script" uid="uid://byfmf2ivpqced" path="res://scenes/gas_lamp.gd" id="48_cjxys"]
 [ext_resource type="ArrayMesh" uid="uid://cuq3s6r2vjg73" path="res://assets/models/tools/spoon.res" id="49_l4tq0"]
 [ext_resource type="Script" uid="uid://c2psjs62c6xv3" path="res://scripts/classes/book_pages.gd" id="49_mnkdp"]

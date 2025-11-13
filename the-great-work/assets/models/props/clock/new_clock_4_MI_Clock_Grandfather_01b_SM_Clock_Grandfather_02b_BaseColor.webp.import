@@ -2,15 +2,12 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxw1k8t8rtj0e"
+uid="uid://2e3skkrqkgwi"
 path.s3tc="res://.godot/imported/new_clock_4_MI_Clock_Grandfather_01b_SM_Clock_Grandfather_02b_BaseColor.webp-78bb28d1ed5fe79d5a2cfc5bac0503ed.s3tc.ctex"
 path.etc2="res://.godot/imported/new_clock_4_MI_Clock_Grandfather_01b_SM_Clock_Grandfather_02b_BaseColor.webp-78bb28d1ed5fe79d5a2cfc5bac0503ed.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e1d9de39a1128ca19990fc4cf6c8783e"
 }
 
 [deps]

@@ -23,7 +23,6 @@ func _ready() -> void:
 	hide()
 
 
-
 func _input(event: InputEvent) -> void:
 	if !visible:
 		return
@@ -51,6 +50,7 @@ func show_book(book : BookPages) -> void:
 	self.book = book
 	self.show()
 	show_book_page(book_page)
+	SfxManager.play_sound(SfxManager.OPEN_BOOK, 1.0, -8)
 	get_tree().paused = true
 
 
@@ -61,6 +61,7 @@ func hide_layer() -> void:
 	book = null
 	book_page = 0
 	await get_tree().process_frame
+	SfxManager.play_sound(SfxManager.OPEN_BOOK, 1.0, -8)
 	get_tree().paused = false
 
 
@@ -79,4 +80,4 @@ func show_book_page(page : int) -> void:
 		hide_layer()
 		return
 	texture_rect.texture = page_texture
-	SfxManager.play_sound(SfxManager.PAGE_BOOK, 1.0, -8)
+	SfxManager.play_sound(SfxManager.PAGE_BOOK, 0.3, -8)

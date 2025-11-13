@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://7bwy7o531t5j"]
+[gd_scene load_steps=12 format=3 uid="uid://7bwy7o531t5j"]
 
 [sub_resource type="Gradient" id="Gradient_eqx4t"]
 offsets = PackedFloat32Array(0.111732, 1)
@@ -12,6 +12,7 @@ fill_to = Vector2(0.900285, 0.920228)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rupls"]
 transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = SubResource("GradientTexture2D_vd7qc")
 disable_receive_shadows = true
@@ -33,11 +34,18 @@ curve = SubResource("Curve_wmmal")
 
 [sub_resource type="Curve" id="Curve_0rr2m"]
 _limits = [0.0, 2.0, 0.0, 1.0]
-_data = [Vector2(0, 1.6887159), 0.0, 0.0, 0, 0, Vector2(0.32080925, 1.6887159), 0.0, 0.0, 0, 0, Vector2(0.7947977, 1.3463036), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.32080925, 1.6887159), 0.0, 0.0, 0, 0, Vector2(0.7947977, 1.3463036), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_j0i1r"]
 curve = SubResource("Curve_0rr2m")
+
+[sub_resource type="Curve" id="Curve_j0i1r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.019455314), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ayrjp"]
+curve = SubResource("Curve_j0i1r")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e8tmf"]
 emission_shape = 3
@@ -49,8 +57,8 @@ scale_min = 2.0
 scale_max = 2.0
 scale_curve = SubResource("CurveTexture_j0i1r")
 alpha_curve = SubResource("CurveTexture_0rr2m")
-turbulence_noise_strength = 1.35
-turbulence_noise_scale = 1.136
+turbulence_enabled = true
+turbulence_influence_over_life = SubResource("CurveTexture_ayrjp")
 
 [sub_resource type="QuadMesh" id="QuadMesh_ju82w"]
 size = Vector2(0.01, 0.01)
@@ -58,7 +66,7 @@ size = Vector2(0.01, 0.01)
 [node name="GPUParticles3D" type="GPUParticles3D"]
 material_override = SubResource("StandardMaterial3D_rupls")
 amount = 1200
-lifetime = 500.0
+lifetime = 10.0
 preprocess = 500.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_e8tmf")
