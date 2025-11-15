@@ -1,105 +1,85 @@
-name: Build and Release Godot
+name: "godot-ci build-and-release"
 
 on:
   push:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
 
-
 env:
+  GODOT_VERSION: 4.5.1
   EXPORT_NAME: the-great-work
-
+  PROJECT_PATH: the-great-work
+  
 jobs:
-  export:
+  build:
+    name: Build
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
+    container:
+      image: barichello/godot-ci:4.1.1
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Export game
-        id: export
-        uses: firebelley/godot-export@v7.0.0
+        uses: actions/checkout@v2
         with:
-          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
-          godot_export_templates_download_url: https://downloads.tuxfamily.org/godotengine/4.5.1/Godot_v4.5.1-stable_export_templates.tpz
-          relative_project_path: ./the-great-work
-          archive_output: false
-
-      - name: Normalize filenames to use ${{ env.EXPORT_NAME }}
-        shell: bash
+          lfs: true
+      - name: Templates
         run: |
-          set -e
-          WIN_DIR="${{ steps.export.outputs.export_windows }}"
-          LINUX_DIR="${{ steps.export.outputs.export_linux }}"
-          MAC_DIR="${{ steps.export.outputs.export_macos }}"
-
-          if [ -d "$WIN_DIR" ]; then
-            winfile="$(ls "$WIN_DIR" | head -n1)"
-            mv "$WIN_DIR/$winfile" "$WIN_DIR/${EXPORT_NAME}.exe"
-            echo "WIN_FILE=$WIN_DIR/${EXPORT_NAME}.exe" >> $GITHUB_OUTPUT
-          else
-            echo "WIN_FILE=" >> $GITHUB_OUTPUT
-          fi
-
-          if [ -d "$LINUX_DIR" ]; then
-            linuxfile="$(ls "$LINUX_DIR" | head -n1)"
-            mv "$LINUX_DIR/$linuxfile" "$LINUX_DIR/${EXPORT_NAME}.x86_64"
-            echo "LINUX_FILE=$LINUX_DIR/${EXPORT_NAME}.x86_64" >> $GITHUB_OUTPUT
-          else
-            echo "LINUX_FILE=" >> $GITHUB_OUTPUT
-          fi
-
-          if [ -d "$MAC_DIR" ]; then
-            macfile="$(ls "$MAC_DIR" | head -n1)"
-            mv "$MAC_DIR/$macfile" "$MAC_DIR/${EXPORT_NAME}.zip"
-            echo "MAC_FILE=$MAC_DIR/${EXPORT_NAME}.zip" >> $GITHUB_OUTPUT
-          else
-            echo "MAC_FILE=" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Create Release (optional)
-        uses: ncipollo/release-action@v1.18.0
+          mkdir -v -p ~/.local/share/godot/export_templates
+          mv /root/.local/share/godot/templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          ls ~/.local/share/godot/export_templates/
+          ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: GitHub Tag Name
+        run: |
+         echo "Tag name from GITHUB_REF_NAME: $GITHUB_REF_NAME"
+         echo "Tag name from github.ref_name: ${{  github.ref_name }}"
+      - name: Setup folders
+        run: |
+          mkdir -p .godot/editor .godot/imported
+          mkdir -v -p build/windows
+          mkdir -v -p build/web
+          mkdir -v -p build/linux
+          mkdir -v -p build/mac
+          echo "$GITHUB_REF" > build/version.txt
+      - name: Windows Build
+        run: |
+          cd $PROJECT_PATH
+          ls
+          godot -v --headless --export-release "Windows Desktop" ../build/windows/$EXPORT_NAME.exe
+      - name: Linux Build
+        run: |
+          cd $PROJECT_PATH
+          ls
+          godot -v --headless --export-release "Linux" ../build/linux/$EXPORT_NAME.x86_64
+      - name: Mac Build
+        run: |
+          cd $PROJECT_PATH
+          ls
+          godot -v --headless --export-release "MacOS" ../build/mac/$EXPORT_NAME.zip
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          tag: ${{ github.ref_name }}
-          generateReleaseNotes: true
-          artifacts: |
-            ${{ steps.export.outputs.export_windows }}/**
-            ${{ steps.export.outputs.export_linux }}/**
-            ${{ steps.export.outputs.export_macos }}/**
-
-      - name: Upload to itch.io
+          name: my-builds
+          path: build
+  release-itchio:
+    name: To itchio
+    needs: build  
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.1.1
+    steps:
+      - name: Download build 
+        uses: actions/download-artifact@v3
+        with:
+          name: my-builds
+      - name: Listar archivos en la carpeta
+        run: |
+          ls
+      - name: Upload bundles
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-          ITCH_USER: ${{ secrets.ITCHIO_USERNAME }}
           ITCH_GAME: ${{ secrets.ITCHIO_GAME }}
-          GITHUB_TAG: ${{ github.ref_name }}
-        shell: bash
+          ITCH_USER: ${{ secrets.ITCHIO_USERNAME }}
         run: |
-          set -e
-          WIN_PATH="${{ steps.export.outputs.export_windows }}/${{ env.EXPORT_NAME }}.exe"
-          LINUX_PATH="${{ steps.export.outputs.export_linux }}/${{ env.EXPORT_NAME }}.x86_64"
-          MAC_PATH="${{ steps.export.outputs.export_macos }}/${{ env.EXPORT_NAME }}.zip"
-
-          echo "Uploading version $GITHUB_TAG"
-
-          if [ -f "$WIN_PATH" ]; then
-            butler push "$WIN_PATH" "$ITCH_USER/$ITCH_GAME:windows" --userversion "$GITHUB_TAG"
-          else
-            echo "No Windows build found at $WIN_PATH"
-          fi
-
-          if [ -f "$LINUX_PATH" ]; then
-            butler push "$LINUX_PATH" "$ITCH_USER/$ITCH_GAME:linux" --userversion "$GITHUB_TAG"
-          else
-            echo "No Linux build found at $LINUX_PATH"
-          fi
-
-          if [ -f "$MAC_PATH" ]; then
-            butler push "$MAC_PATH" "$ITCH_USER/$ITCH_GAME:mac" --userversion "$GITHUB_TAG"
-          else
-            echo "No Mac build found at $MAC_PATH"
-          fi
+          echo $GITHUB_REF_NAME
+          butler push windows $ITCH_USER/$ITCH_GAME:windows --userversion $GITHUB_REF_NAME
+          butler push linux $ITCH_USER/$ITCH_GAME:linux --userversion $GITHUB_REF_NAME
+          butler push mac $ITCH_USER/$ITCH_GAME:mac --userversion $GITHUB_REF_NAME
