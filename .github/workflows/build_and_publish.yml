@@ -18,15 +18,17 @@ jobs:
       image: barichello/godot-ci:4.5.1
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           lfs: true
-      - name: Templates
+      - name: Setup Export Templates
         run: |
-          mkdir -v -p ~/.local/share/godot/export_templates
-          mv /root/.local/share/godot/templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
-          ls ~/.local/share/godot/export_templates/
-          ls ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          # Templates are pre-installed at /root/.local/share/godot/export_templates/4.5.1.stable
+          # Symlink for current user (~/.local = /github/home/.local)
+          mkdir -pv ~/.local/share/godot/export_templates
+          ln -sf /root/.local/share/godot/export_templates/${GODOT_VERSION}.stable ~/.local/share/godot/export_templates/
+          echo "Templates ready:"
+          ls -la ~/.local/share/godot/export_templates/
       - name: GitHub Tag Name
         run: |
          echo "Tag name from GITHUB_REF_NAME: $GITHUB_REF_NAME"
