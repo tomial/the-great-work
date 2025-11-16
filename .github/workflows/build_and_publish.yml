@@ -37,15 +37,15 @@ jobs:
         run: |
           mkdir -p .godot/editor .godot/imported
           mkdir -v -p build/windows
-          mkdir -v -p build/web
           mkdir -v -p build/linux
           mkdir -v -p build/mac
+          # mkdir -v -p build/web
           echo "$GITHUB_REF" > build/version.txt
-      - name: Web Build
-        run: |
-          cd $PROJECT_PATH
-          ls
-          godot -v --headless --export-release "HTML5" ../build/web/index.html
+      # - name: Web Build
+      #   run: |
+      #     cd $PROJECT_PATH
+      #     ls
+      #     godot -v --headless --export-release "HTML5" ../build/web/index.html
       - name: Windows Build
         run: |
           cd $PROJECT_PATH
@@ -88,7 +88,8 @@ jobs:
           ITCH_USER: ${{ secrets.ITCHIO_USERNAME }}
         run: |
           echo $GITHUB_REF_NAME
-          butler push web $ITCH_USER/$ITCH_GAME:html5 --userversion $GITHUB_REF_NAME
           butler push windows $ITCH_USER/$ITCH_GAME:windows --userversion $GITHUB_REF_NAME
           butler push linux $ITCH_USER/$ITCH_GAME:linux --userversion $GITHUB_REF_NAME
           butler push mac $ITCH_USER/$ITCH_GAME:mac --userversion $GITHUB_REF_NAME
+          
+        # butler push web $ITCH_USER/$ITCH_GAME:html5 --userversion $GITHUB_REF_NAME
