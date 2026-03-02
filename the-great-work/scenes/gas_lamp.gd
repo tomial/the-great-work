@@ -94,12 +94,12 @@ func on_lamp_interact():
 		if is_instance_valid(interaction_component):
 			interaction_component.queue_free()
 
-# Called by GameManager on tick timeout, multiplies the luminosity negatively with time
+# 由 GameManager 在计时器超时时调用，随时间负向乘以亮度
 func _on_tick_timeout():
 	#countdown -= 0.1
 	pass
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# 每帧调用。'delta' 是自上一帧以来的经过时间
 func _process(delta: float) -> void:
 	time_passed += delta
 
@@ -115,11 +115,11 @@ func _process(delta: float) -> void:
 		light.light_energy = clamp(energy, 0.3, 6)
 
 
-		# Animate emission in material
+		# 在材质中动画化发光
 		if mesh and on_hand:
 			var material = mesh.get_surface_override_material(1)
 			if material and material is StandardMaterial3D:
-				# Animate emission from x to x and back
+				# 从 x 到 x 再返回的动画化发光
 				var emission_min = 1.0
 				var emission_max = 3.0
 				var emission_amplitude = (emission_max - emission_min) / 2.0

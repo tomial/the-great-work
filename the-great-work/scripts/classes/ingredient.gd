@@ -38,14 +38,14 @@ enum Location {
 }
 
 static var NEXT_STATE : Dictionary = {
-# For Flare:
+# 用于火焰棒：
 Type.YELLOW_LIQUID : Type.PHOSPHORUS,
 Type.BANANA : Type.POTASSIUM,
 Type.POTASSIUM : Type.POTASSIUM_DUST,
 Type.POTASSIUM_DUST : Type.FLARE,
 Type.PHOSPHORUS : Type.FLARE,
 
-# For Philosophers Stone:
+# 用于贤者之石：
 Type.MERCURY : Type.PURIFIED_MERCURY,
 Type.PURIFIED_MERCURY : Type.CINNABAR,
 Type.SULFUR : Type.PURIFIED_SULFUR,
@@ -57,7 +57,7 @@ Type.GOLD : Type.NIGREDO,
 Type.SILVER : Type.ALBEDO,
 Type.SALT : Type.PHILOSOPHERS_STONE,
 
-#Unused:
+# 未使用：
 Type.LEAD : Type.GOLD,
 Type.CAPUT_MORTUUM : Type.CAPUT_MORTUUM,
 Type.IRON : Type.IRON,
@@ -97,7 +97,7 @@ static var MESH_TABLE : Dictionary = {
 	Type.ASH : SALT,
 }
 
-# TODO: Maybe move to a global
+# TODO: 也许应该移到一个全局变量
 const BANANA := "res://scenes/alchemy/ingredients/banana.tscn"
 const CINNABAR := "res://scenes/alchemy/ingredients/cinnabar.tscn"
 const CINNABAR_DUST := "res://scenes/alchemy/ingredients/cinnabar_dust.tscn"

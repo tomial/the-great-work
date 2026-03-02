@@ -5,7 +5,7 @@ extends Node
 
 var parent : Node
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	parent = get_parent()
 
@@ -13,7 +13,7 @@ func _ready() -> void:
 		parent.connect("interacted", play_dialog.bind(dialog))
 
 
-# Called when interacting
+# 交互时调用
 func play_dialog(_dialog : Dialog):
 	assert(_dialog, "No dialog assigned to " + parent.name)
 	if !_dialog:

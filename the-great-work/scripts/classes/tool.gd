@@ -32,9 +32,9 @@ signal ingredient_delivered
 var processing : bool
 var input_type : Ingredient.Type
 var time_passed : int
-var last_ingredient : Ingredient # For salt names
-#var processing_ingredient: Ingredient # Before it is ready
-var stored_ingredient: Ingredient # For pickup
+var last_ingredient : Ingredient  # 用于盐的名称
+#var processing_ingredient: Ingredient # 在准备好之前
+var stored_ingredient: Ingredient  # 用于拾取
 
 var fire_started : bool = false
 
@@ -146,7 +146,7 @@ func on_tool_use() -> bool:
 			DialogManager.create_dialog_piece("The still extracts impurities from a substance.")
 		return false
 
-	# Items that don't mix
+	# 不能混合的物品
 	if hand_ingredient is Flare:
 		DialogManager.create_dialog_piece("I think this is useful enough as it is")
 		return false
@@ -159,7 +159,7 @@ func on_tool_use() -> bool:
 	if hand_ingredient.type == Ingredient.Type.PHILOSOPHERS_STONE:
 		DialogManager.create_dialog_piece("That would be a grave mistake.")
 		return false
-	# Couple of hints:
+	# 一些提示：
 	if tool_type == Type.CAULDRON and (hand_ingredient.type == Ingredient.Type.CINNABAR or hand_ingredient.type == Ingredient.Type.POTASSIUM):
 		DialogManager.create_dialog_piece("This substance is too tough to dissolve like this.")
 		return false
@@ -173,7 +173,7 @@ func on_tool_use() -> bool:
 	var new_ingredient_type: Ingredient.Type
 	input_type = hand_ingredient.type
 
-	# Update name label
+	# 更新名称标签
 	if item_1:
 		self.name = "%s with %s" % [og_name, item_1.type_name]
 	else:
@@ -244,7 +244,7 @@ var item_2 : Ingredient
 func use_cauldron(ingredient: Ingredient) -> Ingredient.Type:
 	var result: Ingredient.Type
 
-	# If this is the first ingredient, return nothing
+	# 如果是第一个成分，则不返回任何东西
 	if !item_1:
 		item_1 = ingredient.duplicate(DUPLICATE_USE_INSTANTIATION)
 		interactive_highlight.has_item_inside()
@@ -255,15 +255,15 @@ func use_cauldron(ingredient: Ingredient) -> Ingredient.Type:
 		item_2 = ingredient.duplicate(DUPLICATE_USE_INSTANTIATION)
 		DialogManager.create_dialog_piece("I added %s to the %s" % [item_2.type_name, item_1.type_name])
 
-	# Check all recipes
+	# 检查所有配方
 	for correct_type in CORRECT_TOOL_DICTIONARY[Type.CAULDRON]:
-		# Check if the recipe exists
+		# 检查配方是否存在
 		if item_2.type == correct_type:
-			# Check if the stored ingredient combines with the ingredient on hand
+			# 检查存储的成分是否与手中的成分结合
 			if item_1.type == CORRECT_TOOL_DICTIONARY[Type.CAULDRON][correct_type]:
-				# Return the next state of the ingredient
+				# 返回成分的下一个状态
 				result = item_2.NEXT_STATE[item_2.type]
-				# Unless it's the philosophers stone, in which case we need to check the progress
+				# 除非是贤者之石，这时我们需要检查进度
 				if result == Ingredient.Type.NIGREDO and progress == 0:
 					result = advance_progress_philosopher_stone()
 					return result
@@ -284,7 +284,7 @@ func use_cauldron(ingredient: Ingredient) -> Ingredient.Type:
 		GameManager.philosopher_stone_progress.emit(progress)
 	return Ingredient.Type.CAPUT_MORTUUM
 
-# Check progress of the philospher's stone
+# 检查贤者之石的进度
 var progress := 0
 func advance_progress_philosopher_stone() -> Ingredient.Type:
 	progress += 1

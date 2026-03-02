@@ -5,7 +5,7 @@ var page : Texture
 var parent : Node
 var text : DialogPiece
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	parent = get_parent()
 	if parent is Page:

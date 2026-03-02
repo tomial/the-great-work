@@ -1,15 +1,15 @@
 class_name TextLayer
 extends CanvasLayer
 
-# This canvas layer handles displaying text to the screen, such as dialog and book pages.
-# When we give it dialog text, it shows a text box with the text and pauses the game.
+# 此画布层处理在屏幕上显示文本，如对话和书页。
+# 当我们给予它对话文本时，它会显示一个包含文本的文本框并暂停游戏。
 
-# When initialized, it takes a book pages object and shows the first page.
-	# It also pauses the game.
+# 初始化时，它接受一个书页对象并显示第一页。
+	# 它也会暂停游戏。
 
-# If it's a book pages object, it shows the first page of the book.
-	# The player can press buttons to go to the next page.
-	# If they go past the last page, it hides the text box and resumes the game.
+# 如果是书页对象，它会显示书籍的第一页。
+	# 玩家可以按按钮翻到下一页。
+	# 如果超过最后一页，它会隐藏文本框并恢复游戏。
 
 @onready var texture_rect: TextureRect = %TextureRect
 

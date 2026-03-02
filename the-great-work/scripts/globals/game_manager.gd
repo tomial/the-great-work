@@ -23,11 +23,11 @@ enum GameState {
 	PLAYING,
 	CUTSCENE,
 	DIALOG,
-	STATIC  # Nuevo estado
+	STATIC  # 静态状态
 }
 
-# This variable governs the inputs and pauses. Whenever there is a change,
-# it should be modified from anywhere needed. Just check for double calls
+# 这个变量控制输入和暂停状态。任何地方需要修改时都应该修改它。
+# 注意检查重复调用
 var current_state : GameState:
 	set(value):
 		current_state = value
@@ -60,7 +60,7 @@ var current_state : GameState:
 			printerr("Invalid game state")
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-# Progression
+# 游戏进度
 var philosopher_stone_recipe_read : bool = false
 var alchemy_recipe_read : bool = false
 var flare_recipe_read : bool = false
@@ -72,20 +72,20 @@ var first_shadow_spawned : bool = false
 var good_ending : bool = false
 var bad_ending : bool = false
 
-# References
+# 引用
 var player : UCharacterBody3D
 var fog_environment : WorldEnvironment
 var text_layer : TextLayer
 var ingredient_layer : Node
 var ovani_player : OvaniPlayer
 
-# Trackers
+# 追踪器
 var spawned_ingredients : Array[Ingredient]
 var shadow_spawn_points : Array[Darkness]
 var shadows_spawned : Array[Shadow]
 var dispensers : Array[Dispenser]
 
-# Settings
+# 设置
 var fov_value : float = 75:
 	set(value):
 		fov_value = clamp(remap(value, 0, 1, 60, 90), 60, 90)
@@ -122,7 +122,7 @@ var retro_filter : bool = false:
 			brightness = clamp(remap(brightness, 1.0, 2.0, 2., 3.8), 2.0, 3.8)
 
 @warning_ignore_start("unused_signal")
-# UI Signals
+# UI 信号
 signal retro_filter_signal(value : bool)
 signal interaction_label_updated(string : String)
 signal crosshair_signal(crosshair : InteractionComponent.InteractionType)
@@ -131,14 +131,14 @@ signal request_book_UI(book : BookPages)
 signal request_debug_panel
 signal shadow_distance_changed(distance : float)
 
-# Game State Signals
+# 游戏状态信号
 signal game_over
 signal game_started
 signal cutscene_started
 signal cutscene_finished
 signal shaders_compiled
 
-# Game Progression Signals
+# 游戏进度信号
 signal lamp_collected
 signal recipe_read
 signal alchemy_read_signal
@@ -148,7 +148,7 @@ signal flare_created
 signal philosopher_stone_progress(int)
 signal philosopher_stone_made(Transform3D)
 #signal philosopher_stone_made(made:bool)
-signal tick_countdown
+signal tick_countdown  # 计时器倒计时信号
 signal stone_consumed
 signal shadow_crawl_trigger
 signal shadow_removed
@@ -174,7 +174,7 @@ func _ready() -> void:
 	flare_read_signal.connect(_on_read_flare_trigger_book)
 	flare_created.connect(_on_flare_created)
 	shadow_distance_changed.connect(_on_shadow_distance_changed)
-	#assign_random_ingredient_to_each_dispenser()
+	#assign_random_ingredient_to_each_dispenser()  # 为每个分配器分配随机成分
 
 
 
@@ -185,7 +185,7 @@ func _input(event):
 	if event.is_action_pressed("interact") and current_state == GameState.PLAYING:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	#if ALT key code is pressed, alternate between capturing and freezing the mouse
+	# 如果按下 ALT 键，在捕获和冻结鼠标之间切换
 	if event is InputEventKey and event.keycode == KEY_BACKSPACE and event.is_pressed():
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -193,7 +193,7 @@ func _input(event):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-# Gets connected from main menu
+# 从主菜单连接
 func _on_new_game_requested():
 	current_state = GameState.PLAYING
 	TransitionManager.load_scene(INTRO_CUTSCENE)
@@ -212,8 +212,8 @@ func request_page_UI(page: Texture):
 func request_text_UI(text : DialogPiece):
 	text_layer.show_text(text)
 
-# Ingredient logic
-# Assign a random ingredient to each dispenser
+# 成分逻辑
+# 为每个分配器分配随机成分
 #func assign_random_ingredient_to_each_dispenser():
 	#var essential_ingredients := [Ingredient.Type.GOLD, Ingredient.Type.SILVER, Ingredient.Type.MERCURY, Ingredient.Type.SALT, Ingredient.Type.SULFUR]
 	#for dispenser : Dispenser in get_tree().get_nodes_in_group("dispenser"):
@@ -230,10 +230,10 @@ func ingredient_spawned(ingredient: Ingredient):
 			ingredient_to_delete.queue_free()
 
 
-# Shadow logic
-# Check when there is a tick countdown timer and select a shadow_spawn_point to spawn a shadow in one of those at random
-# The more shadows there are, the faster the timer counts down
-# Play a sound and increase global darkness for each shadow spawned
+# 阴影逻辑
+# 检查计时器倒计时，选择随机阴影生成点生成阴影
+# 阴影越多，计时器倒计时越快
+# 播放声音并增加全局黑暗度
 
 func _on_tick_countdown():
 	pass
@@ -250,7 +250,7 @@ func _on_tick_countdown():
 func spawn_random_shadow():
 	var available_spawns = shadow_spawn_points.filter(is_spot_available)
 	if available_spawns.size() > 0:
-		var spawn : Darkness = available_spawns[randi() % available_spawns.size()] # Select random spawn point
+		var spawn : Darkness = available_spawns[randi() % available_spawns.size()]  # 选择随机生成点
 		if spawn.shadow_present:
 			spawn_random_shadow()
 		else:
@@ -281,7 +281,7 @@ func is_spot_available(darkness : Darkness):
 
 func _on_read_stone_trigger_book():
 	philosopher_stone_recipe_read = true
-	# Play cutscene
+	# 播放过场动画
 	fog_environment.environment.fog_density = GAME_START_FOG_DENSITY
 	game_started.emit()
 	print("The game begins")
@@ -301,9 +301,9 @@ func _on_flare_created():
 	update_darkness_effect(1)
 
 
-# Endgame progress:
+# 结局进度：
 func _on_philosopher_stone_progress(amount: int):
-	# Check progress from 1 to 4:
+	# 检查进度从 1 到 4：
 	ovani_player.FadeIntensity(amount/3.0, 5.0)
 	if amount == 0:
 		ovani_player.FadeVolume(-80, 5)
@@ -322,7 +322,7 @@ func _on_philosopher_stone_progress(amount: int):
 
 
 func _on_philosopher_stone_created():
-	# Play cutscene
+	# 播放过场动画
 	DialogManager.create_subtitles_piece("Now there is only one thing left to do...")
 
 
@@ -374,7 +374,7 @@ func _on_ingredient_delivered():
 	if !result:
 		return
 
-	# get the camera direction
+	# 获取相机方向
 	var camera_direction = player.camera.global_basis.z
 
 	var player_position = player.global_position

@@ -8,7 +8,7 @@ const FLARE_SCENE = preload("res://scenes/alchemy/flare.tscn")
 
 var parent : Node
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	if !ingredient_type:
 		push_error("No ingredient type assigned to " + str(self.get_path()))

@@ -8,13 +8,13 @@ const INTRO := preload("res://assets/dialog/intro_dialog.tres")
 signal dialog_finished
 
 
-# First create DialogPiece.new() and set dialog_text to be the text to say and dialog_name to be the name
-# To write dialog to the screen, just call DialogManager.show_text(DialoguePiece)
-# Can be done from wherever
+# 首先创建 DialogPiece.new() 并设置 dialog_text 为要说的文本，dialog_name 为说话者名称
+# 要在屏幕上显示对话，只需调用 DialogManager.show_text(DialoguePiece)
+# 可以从任何地方调用
 
 
-# Takes a string and shows a text box containing it.
-# Optionally you can include a name as the second parameter
+# 接受一个字符串并显示包含它的文本框
+# 可选地，你可以在第二个参数中包含一个名称
 func create_dialog_piece(text: String, speaker: String = "Melchiades:"):
 	var dialog_piece := DialogPiece.new()
 	dialog_piece.dialog_text = text

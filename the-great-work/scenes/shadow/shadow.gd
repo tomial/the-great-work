@@ -24,18 +24,18 @@ const MAX_WAIT := 10.
 var wait_time : float = 10.
 var can_attack := false
 
-# Moving
+# 移动
 var target : Node
 var target_position : Vector3
 var spawn_point : Vector3
 var speed := 0.5
 var acceleration := 5
 
-# Invisibility
+# 隐身
 var invisible : bool = true
 var invisibility_tween : Tween
 
-# get the shader_parameter/alpha from the material
+# 从材质获取 shader_parameter/alpha
 @onready var og_color : float = material.get_shader_parameter("alpha")
 
 

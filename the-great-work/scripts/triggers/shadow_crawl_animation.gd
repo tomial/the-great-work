@@ -6,7 +6,7 @@ extends Marker3D
 const SOUND = preload("res://assets/sounds/sfx/shadow/shadow_crawl.mp3")
 var played : bool = false
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	running_crawl_imported.hide()
 	GameManager.shadow_crawl_trigger.connect(_on_player_walk_by)

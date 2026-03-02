@@ -26,7 +26,7 @@ var charge := 0.0
 @onready var crouch_height: Marker3D = %CrouchHeight
 
 
-# Mini Inventory
+# 小型物品栏
 var ingredient_in_hand: Ingredient:
 	set(value):
 		if !value:
@@ -45,14 +45,14 @@ var ingredient_in_hand: Ingredient:
 			ingredient_label.text = ingredient_in_hand.type_name
 			ingredient_container.show()
 
-# This is used for raycasting
+# 这用于射线检测
 var interaction_result: Node
 
-# Super() are there to call the parent class movement that I got from the asset store and don't want cluttering here
+# Super() 是为了调用父类的移动方法，这是我从资源商店获得的，不希望让代码变得混乱
 func _ready() -> void:
 	super()
-#	sub_viewport.size = get_viewport().size # Make sure the item viewport is the same as game viewport
-	GameManager.player = self # Assign this node to the Autoload for global reference
+#	sub_viewport.size = get_viewport().size # 确保物品视口与游戏视口相同
+	GameManager.player = self  # 将此节点分配给自动加载以供全局引用
 	GameManager.cutscene_started.connect(_on_cutscene_started)
 	GameManager.cutscene_finished.connect(_on_cutscene_finished)
 	GameManager.shaders_compiled.connect(func(): camera.make_current())
@@ -83,26 +83,26 @@ func _on_cutscene_finished():
 
 
 func _input(event: InputEvent) -> void:
-	# Player should not move in other game states
+	# 玩家在其他游戏状态下不应该移动
 	if GameManager.current_state != GameManager.GameState.PLAYING:
 		return
 	super(event)
 
-	if event.is_action_pressed("light"): # Lamp call
+	if event.is_action_pressed("light"):  # 灯笼调用
 		gas_lamp.active = !gas_lamp.active
 
-	if event.is_action_pressed("interact"): # Interact call
+	if event.is_action_pressed("interact"):  # 交互调用
 		interact()
 
-	if event.is_action_pressed("crouch"): # Crouch call
+	if event.is_action_pressed("crouch"):  # 蹲伏调用
 		toggle_crouch()
 
-	if event.is_action_pressed("sprint"): # Sprint call
+	if event.is_action_pressed("sprint"):  # 冲刺调用
 		sprint(true)
 	if event.is_action_released("sprint"):
 		sprint(false)
 
-	if event.is_action_pressed("drop"): # Drop call
+	if event.is_action_pressed("drop"):  # 丢弃调用
 		charging = true
 
 	if event.is_action_released("drop"):
@@ -143,7 +143,7 @@ func drop_ingredient() -> void:
 func throw_ingredient(_throw_impulse : float) -> void:
 	if !ingredient_in_hand:
 		return
-	# Stop Axel from dropping the stone
+	# 阻止玩家丢弃贤者之石
 	if ingredient_in_hand.type == Ingredient.Type.PHILOSOPHERS_STONE:
 		DialogManager.create_dialog_piece("I'm not insane enough to throw it.")
 		return
@@ -153,17 +153,17 @@ func throw_ingredient(_throw_impulse : float) -> void:
 	ingredient_in_hand.current_location = Ingredient.Location.ENVIRONMENT
 	ingredient_in_hand.reparent(target_node)
 
-	# apply forward force to the rigid body
+	# 对刚体施加向前的力
 	ingredient_in_hand.apply_impulse(-camera.global_transform.basis.z * (_throw_impulse))
 
 	ingredient_in_hand = null
 	ingredient_label.text = ""
 
 
-# Check if there's anything in front of the player
+# 检查玩家前方是否有东西
 func raycast_forward(to_position: Vector3) -> Vector3:
 	var from_position = camera.global_transform.origin
-		# Get direction to target
+		# 获取到目标的方向
 	var direction = (to_position - from_position).normalized()
 	to_position = to_position - direction * 0.1
 	var ray = PhysicsRayQueryParameters3D.create(from_position, to_position)
@@ -183,7 +183,7 @@ func charge_throw(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	if GameManager.current_state == GameManager.GameState.STATIC:
-		# Permite el movimiento de la cámara pero no del jugador
+		# 允许相机移动但不允许玩家移动
 		return
 
 	if GameManager.current_state != GameManager.GameState.PLAYING:
@@ -213,7 +213,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if GameManager.current_state == GameManager.GameState.STATIC:
-		# Permite el movimiento de la cámara pero no del jugador
+		# 允许相机移动但不允许玩家移动
 		return
 
 	if GameManager.current_state != GameManager.GameState.PLAYING:
@@ -221,9 +221,9 @@ func _physics_process(delta: float) -> void:
 
 	super(delta)
 
-# Interactible objects will have a XComponent that will
-# define an "interact()" function that takes a parameter if they need a specific item
-# Check the PageComponent in Page.tscn to see how this works along the InteractComponent
+# 可交互对象将有一个 XComponent
+# 如果它们需要特定物品，会定义一个带参数的 "interact()" 函数
+# 查看 Page.tscn 中的 PageComponent 了解这如何与 InteractComponent 配合工作
 func interact():
 	if interaction_result:
 		if interaction_result.has_user_signal("interacted"):

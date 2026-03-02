@@ -5,14 +5,14 @@ var ambient_music_stream : AudioStreamPlayer
 var ambient_music_stream_2 : AudioStreamPlayer
 var ovani_player : OvaniPlayer
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	ovani_player = OvaniPlayer.new()
 	music_stream_1 = AudioStreamPlayer.new()
 	ambient_music_stream = AudioStreamPlayer.new()
 	ambient_music_stream_2 = AudioStreamPlayer.new()
 	
-	#Set each stream to bus "Music"
+	# 将每个流设置为 "Music" 总线
 	music_stream_1.bus = "Music"
 	ambient_music_stream.bus = "Music"
 	ambient_music_stream_2.bus = "Music"

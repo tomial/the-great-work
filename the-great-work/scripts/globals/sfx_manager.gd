@@ -19,7 +19,7 @@ var shadow_sounds = [
 	SHADOW_04,
 	]
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	sound_bus_1 = AudioStreamPlayer.new()
@@ -57,7 +57,7 @@ func stop_all_sounds():
 
 
 func play_shadow_sound(volume : float):
-	# Play the first shadow sound, then if called again play the second, and so on
+	# 播放第一个阴影声音，如果再次调用则播放第二个，以此类推
 	if shadow_sounds.size() > 0:
 		shadow_sounds.shuffle()
 		var sound = shadow_sounds.pop_front()

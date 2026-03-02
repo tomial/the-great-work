@@ -26,12 +26,12 @@ static var MAX_DISTANCE: float = 5.0
 @export var distance := MAX_DISTANCE
 @export var chase_target : UCharacterBody3D
 
-# Rotation parameters
+# 旋转参数
 var rotation_speed: float = 0.1
 var offset : float = 0.0
 var time := 0.0
 
-# Flare parameters
+# 火焰棒参数
 var flare_references : Array[Flare] = []
 
 @onready var skull_position: Marker3D = $ShadowDistance
@@ -94,7 +94,7 @@ func _ready() -> void:
 
 	_set_up_initial_conditions()
 
-# Timers
+# 计时器
 @export var max_retreat_duration: float = 30.0
 @export var max_visibility_duration: float = 2.5
 @export var max_invisibility_duration: float = 3.5
@@ -199,7 +199,7 @@ func _on_tick_countdown():
 		change_state_to(State.PURSUING)
 
 
-# Randomize speed
+# 随机化速度
 func _randomize_speed() -> void:
 	rotation_speed = randf_range(MIN_ROTATION_SPEED, MAX_ROTATION_SPEED)
 
@@ -266,7 +266,7 @@ func _on_hurtbox_body_exited(body: Node3D) -> void:
 		flare_references.erase(body)
 
 
-# Kill the player if too close
+# 如果太近则杀死玩家
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
 		if current_state == State.RETREATING or current_state == State.INACTIVE:

@@ -28,7 +28,7 @@ func _input(event: InputEvent) -> void:
 			if credits.visible:
 				credits.hide()
 
-# Hacky, check if it works
+# 临时解决方案，检查它是否有效
 func _on_new_game_button_pressed() -> void:
 	GameManager.philosopher_stone_recipe_read = false
 	GameManager.alchemy_recipe_read = false

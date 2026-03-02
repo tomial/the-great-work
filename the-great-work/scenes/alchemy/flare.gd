@@ -77,4 +77,4 @@ func set_material(material : Material) -> void:
 
 
 func _on_shadow_barrier_area_entered(_area: Area3D) -> void:
-	pass # Replace with function body.
+	pass  # 替换为函数体

@@ -17,7 +17,7 @@ signal next_line_request
 signal line_hidden
 signal line_shown
 
-# Called when the node enters the scene tree for the first time.
+# 当节点首次进入场景树时调用
 func _ready() -> void:
 	DialogManager.subtitles_layer = self
 	next_line_request.connect(_on_next_line_request)
